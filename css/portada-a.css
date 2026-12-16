@@ -1,0 +1,78 @@
+/* ------------------------------------------------------------------
+   Casa Nayala · portada A · «Asómate» (agente Web; del boceto ref/bocetos/css/a.css)
+   La pared y la ventana son vector (js/portada-a.js); por el hueco se ve la
+   foto 08 en una «lámina» con sus proporciones (4:3), como object-fit: cover:
+   la foto, el nombre y la foto recortada a la tierra, así «NAYALA» queda
+   detrás de los montes. Con movimiento: 3,2 pantallas de viaje fijado.
+   Sin movimiento (o sin JS): el valle con el nombre arriba y el texto sobre
+   un velo.
+   ------------------------------------------------------------------ */
+.portada-a { position: relative; background: var(--yeso); }
+.portada-a .pa-escena { position: relative; height: var(--alto); overflow: hidden; }
+.con-movimiento .portada-a { height: calc(var(--alto) * 3.2); }
+.con-movimiento .portada-a .pa-escena { position: sticky; top: 0; touch-action: pan-y; }
+
+.pa-lamina {
+  position: absolute; left: 50%; top: 50%; width: max(100%, var(--alto) * 4 / 3); aspect-ratio: 4 / 3;
+  translate: -50% -50%; background: var(--cielo); will-change: transform;
+}
+.pa-lamina > * { position: absolute; inset: 0; width: 100%; height: 100%; }
+.pa-nombre text { font-family: var(--f-nombre); font-weight: 900; fill: var(--pizarra); letter-spacing: .005em; }
+.pa-tierra { clip-path: polygon(0.00% 14.40%, 0.00% 99.91%, 99.93% 99.91%, 99.93% 22.31%, 99.13% 22.49%, 98.27% 22.49%, 97.00% 22.84%, 96.33% 23.29%, 96.27% 23.47%, 95.47% 23.64%, 95.33% 24.00%, 94.20% 23.91%, 93.47% 24.09%, 93.33% 24.36%, 93.20% 24.36%, 93.07% 24.71%, 92.80% 24.71%, 92.73% 24.36%, 92.13% 24.36%, 91.33% 24.62%, 90.33% 24.53%, 90.00% 24.71%, 89.53% 25.24%, 89.33% 25.24%, 86.93% 26.76%, 84.93% 27.82%, 84.07% 28.09%, 83.33% 28.62%, 82.27% 28.80%, 81.33% 29.24%, 80.40% 29.33%, 79.93% 29.69%, 79.07% 30.04%, 77.33% 30.31%, 77.27% 30.49%, 76.67% 30.49%, 74.67% 31.47%, 74.40% 31.91%, 72.67% 33.07%, 72.60% 33.24%, 72.33% 33.24%, 71.53% 33.96%, 71.20% 34.04%, 70.60% 34.67%, 70.13% 34.93%, 69.67% 35.56%, 69.40% 35.56%, 68.80% 36.00%, 68.47% 36.00%, 68.00% 36.36%, 66.07% 36.80%, 65.93% 36.98%, 65.47% 36.98%, 65.40% 37.16%, 65.13% 37.16%, 64.87% 37.69%, 64.00% 37.78%, 63.87% 38.04%, 63.67% 38.04%, 63.60% 38.31%, 63.20% 38.31%, 63.13% 38.49%, 62.87% 38.49%, 62.60% 38.93%, 62.27% 38.93%, 62.00% 39.29%, 61.20% 39.20%, 60.40% 39.73%, 59.60% 39.82%, 59.47% 40.09%, 58.20% 40.27%, 58.07% 40.44%, 57.73% 40.44%, 56.40% 40.98%, 56.00% 41.24%, 55.87% 41.51%, 55.60% 41.51%, 55.40% 41.24%, 54.93% 41.24%, 54.87% 41.87%, 54.67% 42.04%, 54.33% 42.04%, 54.20% 42.22%, 53.00% 42.22%, 52.20% 41.78%, 51.13% 41.78%, 50.80% 41.60%, 50.27% 41.60%, 50.07% 41.96%, 49.87% 41.96%, 49.40% 41.69%, 47.40% 41.60%, 47.33% 41.42%, 46.60% 41.51%, 46.47% 41.24%, 46.27% 41.16%, 44.07% 41.16%, 41.33% 40.44%, 40.27% 39.73%, 38.27% 39.73%, 38.13% 39.91%, 37.07% 39.82%, 36.80% 39.47%, 36.80% 39.29%, 36.47% 38.93%, 36.47% 38.76%, 36.20% 38.76%, 35.93% 38.40%, 35.60% 38.40%, 35.40% 37.96%, 34.47% 37.87%, 34.20% 37.60%, 34.20% 37.42%, 33.93% 37.24%, 33.93% 37.07%, 33.53% 36.89%, 33.47% 36.71%, 33.07% 36.71%, 32.80% 36.44%, 32.73% 36.18%, 32.47% 36.09%, 32.13% 35.64%, 31.40% 35.11%, 31.07% 35.11%, 31.00% 34.93%, 30.73% 34.84%, 30.67% 34.58%, 30.47% 34.58%, 30.33% 34.40%, 30.33% 34.13%, 29.93% 34.04%, 29.80% 33.69%, 29.33% 33.60%, 29.27% 33.42%, 28.73% 33.42%, 28.27% 32.89%, 27.80% 32.80%, 27.53% 32.44%, 27.00% 32.27%, 25.73% 30.93%, 24.53% 30.84%, 24.13% 30.04%, 23.93% 30.04%, 23.47% 29.16%, 22.87% 28.98%, 22.80% 28.80%, 22.27% 28.80%, 21.93% 28.44%, 21.67% 28.44%, 21.40% 28.27%, 20.87% 27.47%, 20.20% 27.47%, 19.87% 27.02%, 19.47% 26.93%, 19.27% 26.67%, 19.20% 26.31%, 18.67% 26.31%, 17.67% 25.69%, 17.33% 25.69%, 16.93% 25.24%, 16.93% 25.07%, 16.60% 25.07%, 16.20% 24.71%, 15.93% 24.71%, 15.67% 24.36%, 14.80% 23.91%, 14.40% 23.38%, 14.13% 23.38%, 13.93% 23.02%, 13.67% 23.02%, 13.13% 22.22%, 12.67% 22.22%, 11.40% 21.07%, 11.20% 21.07%, 10.80% 20.44%, 10.40% 20.27%, 9.93% 20.27%, 9.73% 20.09%, 9.73% 19.91%, 9.13% 19.64%, 8.60% 19.02%, 8.20% 18.84%, 7.73% 18.84%, 7.27% 18.31%, 6.47% 18.04%, 6.27% 17.78%, 6.00% 17.78%, 5.60% 17.42%, 5.07% 17.42%, 4.80% 17.16%, 4.67% 16.71%, 3.33% 16.36%, 3.27% 16.09%, 2.87% 15.82%, 2.80% 15.64%, 2.60% 15.64%, 2.07% 15.11%, 1.80% 15.11%, 1.60% 14.67%); pointer-events: none; }
+.pa-ventana { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; will-change: transform; }
+
+.pa-texto {
+  position: absolute; z-index: 3; left: clamp(1.1rem, 5vw, 4.5rem); top: 50%;
+  width: var(--pa-ancho-texto, 30rem); transform: translateY(-46%); color: var(--tinta);
+}
+.pa-antetitulo { margin: 0 0 .9rem; font-weight: 600; font-size: .98rem; color: var(--tinta-suave); }
+.pa-texto h1 {
+  margin: 0 0 1.1rem; font: 900 clamp(4.2rem, 8.4vw, 8.6rem)/.84 var(--f-nombre);
+  text-transform: uppercase; letter-spacing: .005em; color: var(--pizarra); text-wrap: balance;
+}
+.pa-entrada { margin: 0 0 1.8rem; max-width: 29ch; color: var(--tinta-suave); font-size: 1.1rem; }
+.pa-texto .boton.linea { color: var(--pizarra); }
+.pa-texto :focus-visible { --foco: var(--fucsia-texto); }
+
+.pa-velo {
+  position: absolute; inset: auto 0 0 0; height: 46%; z-index: 2; opacity: 0; pointer-events: none;
+  background: linear-gradient(to top, rgb(30 27 33 / .86), rgb(30 27 33 / .5) 45%, transparent);
+}
+.pa-pie {
+  position: absolute; z-index: 3; left: clamp(1.1rem, 5vw, 4.5rem); right: clamp(1.1rem, 5vw, 4.5rem);
+  bottom: clamp(1.4rem, calc(var(--alto) * .06), 3.2rem);
+  display: flex; align-items: flex-end; justify-content: space-between; gap: 2rem;
+  color: var(--niebla); opacity: 0; visibility: hidden;
+}
+.pa-pie p { margin: 0; max-width: 34ch; font: 900 clamp(1.9rem, 3.4vw, 3rem)/.95 var(--f-nombre); text-transform: uppercase; }
+.pa-pie p span { display: block; margin-top: .6rem; font: 400 1.02rem/1.45 var(--f-texto); text-transform: none; color: #DAD7DE; }
+
+@media (max-aspect-ratio: 105/100) {
+  .pa-texto { top: var(--pa-texto-arriba, 60%); right: clamp(1.1rem, 5vw, 4.5rem); width: auto; transform: none; }
+  .pa-texto h1 { font-size: clamp(3.4rem, 15vw, 5.4rem); margin-bottom: .8rem; }
+  .pa-antetitulo { margin-bottom: .5rem; }
+  .pa-entrada { margin-bottom: 1.2rem; font-size: 1.02rem; }
+  .pa-pie { flex-direction: column; align-items: flex-start; gap: 1.1rem; }
+}
+@media (max-aspect-ratio: 105/100) and (max-height: 700px) {
+  .pa-entrada { display: none; }
+}
+
+/* sin movimiento (o sin JS): sin viaje fijado; el valle con el nombre ya arriba y el texto sobre un velo */
+html:not(.con-movimiento) .pa-ventana, html:not(.con-movimiento) .pa-pie { display: none; }
+html:not(.con-movimiento) .pa-velo { opacity: 1; height: 62%; }
+html:not(.con-movimiento) .pa-texto {
+  top: auto; bottom: clamp(1.4rem, calc(var(--alto) * .05), 3rem); transform: none; width: auto;
+  right: clamp(1.1rem, 5vw, 4.5rem); color: var(--niebla);
+}
+html:not(.con-movimiento) .pa-texto h1 { color: var(--niebla); }
+html:not(.con-movimiento) .pa-antetitulo, html:not(.con-movimiento) .pa-entrada { color: #DAD7DE; }
+html:not(.con-movimiento) .pa-texto .boton.linea { color: var(--niebla); }
+html:not(.con-movimiento) .pa-texto :focus-visible { --foco: var(--fucsia-clara); }
+
+/* hasta que portada-a.js coloca el nombre y la ventana, no se enseña el nombre a medio sitio */
+.portada-a:not(.lista) .pa-grupo { opacity: 0; }
+/* con movimiento, antes de que llegue la ventana se ve la pared con el texto; luego se abre el hueco */
+.con-movimiento .portada-a:not(.lista) .pa-lamina { opacity: 0; }
+.con-movimiento .portada-a.lista .pa-lamina, .con-movimiento .portada-a.lista .pa-ventana { animation: pa-entra .7s var(--curva) both; }
+@keyframes pa-entra { from { opacity: 0; } }

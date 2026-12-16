@@ -1,0 +1,13 @@
+{
+  "name": "Casa Nayala",
+  "short_name": "Casa Nayala",
+  "description": "Casa entera en Ruayer (Aller, Asturias), a 840 metros, con el PR-AS 31 en la puerta.",
+  "lang": "es",
+  "start_url": "./",
+  "display": "browser",
+  "background_color": "#EEF0EC",
+  "theme_color": "#26232A",
+  "icons": [
+    { "src": "marca/favicon.svg", "sizes": "any", "type": "image/svg+xml" }
+  ]
+}

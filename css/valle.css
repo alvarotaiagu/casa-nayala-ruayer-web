@@ -1,0 +1,107 @@
+/* ------------------------------------------------------------------
+   «Lo que ve la ventana» (agente Valle). Lee las variables de Web
+   (css/estilo.css): --pizarra, --niebla, --yeso, --fucsia, --fucsia-clara,
+   --texto-claro, --texto-claro-suave, --linea, --f-nombre, --f-texto, --curva.
+   La figura la pone Web (#valle3d, oculta); arranque.js la llena y la enseña.
+   ------------------------------------------------------------------ */
+#valle3d.vv { aspect-ratio: auto; display: flex; flex-direction: column; gap: 0; color: var(--texto-claro, #ECEDEA); }
+#valle3d.vv[hidden] { display: none; }
+
+.vv-lienzo {
+  position: relative; overflow: hidden; aspect-ratio: 16 / 9; width: 100%;
+  background: #1d2126; touch-action: pan-y; user-select: none; -webkit-user-select: none;
+}
+@media (max-width: 760px) { .vv-lienzo { aspect-ratio: 4 / 5; } }
+.vv-lienzo canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: pan-y; cursor: grab; }
+.vv-arrastra canvas { cursor: grabbing; }
+.vv-lienzo canvas:focus-visible { outline: 3px solid var(--fucsia-clara, #F383AA); outline-offset: -3px; }
+/* el plan B debajo; el 3D encima, fundido al llegar */
+.vv-planb { z-index: 0; }
+.vv-canvas { z-index: 1; opacity: 0; transition: opacity .9s var(--curva, ease); }
+.vv[data-estado="3d"] .vv-canvas { opacity: 1; }
+.vv:not([data-estado="3d"]) .vv-canvas { pointer-events: none; }   /* si el 3D se queda a medias, no tapa el gesto del plan B */
+
+/* la foto 08 encima, con el encuadre de la cámara: se funde y queda el relieve real en su sitio */
+.vv-foto { position: absolute; inset: 0; z-index: 2; width: 100%; height: 100%; object-fit: cover; pointer-events: none; transition: opacity 1.8s var(--curva, ease); }
+.vv-foto.vv-fundida { opacity: 0; }
+
+/* el marco de la ventana (el de la portada A, en sencillo): jambas de yeso en perspectiva, el alféizar de mármol y la
+   hoja de madera. Se va al primer gesto o al subir; vuelve con «Desde la ventana». */
+.vv-marco {
+  position: absolute; inset: 0; z-index: 4; pointer-events: none;
+  border-style: solid; border-width: clamp(12px, 2.6vw, 30px) clamp(12px, 2.4vw, 28px) clamp(16px, 3.4vw, 40px);
+  border-color: #B9B4AD #D3CFC9 #C9B9B2 #CBC7C1;
+  box-shadow: inset 0 14px 22px -14px rgb(0 0 0 / .45), inset 10px 0 18px -14px rgb(0 0 0 / .3);
+  transition: opacity .8s var(--curva, ease), transform 1.1s var(--curva, ease);
+  transform-origin: 50% 55%;
+}
+.vv-marco i { position: absolute; inset: -1px; border: clamp(3px, .5vw, 6px) solid #7A4120; border-bottom-width: clamp(5px, .8vw, 9px); }
+.vv-marco.vv-fuera { opacity: 0; transform: scale(1.12); }
+.vv-sobria .vv-marco { display: none; }
+@media (prefers-reduced-motion: reduce) { .vv-marco, .vv-canvas, .vv-foto { transition: opacity .2s linear; } .vv-marco.vv-fuera { transform: none; } }
+
+/* los rótulos: un trazo hasta el punto y una etiqueta de pizarra (se lee sobre cualquier cielo o monte) */
+.vv-rotulos { position: absolute; inset: 0; z-index: 3; pointer-events: none; }
+.vv-rotulo { position: absolute; left: 0; top: 0; opacity: 0; transition: opacity .35s linear; will-change: transform; }
+.vv-rotulo.vv-visible { opacity: 1; }
+.vv-rotulo::before { content: ''; position: absolute; left: -.5px; bottom: 2px; width: 1px; height: 14px; background: rgb(236 237 234 / .85); }
+.vv-rotulo b, .vv-rotulo small { position: absolute; left: 0; transform: translateX(-50%); white-space: nowrap; }
+.vv-rotulo b {
+  bottom: 16px; padding: .22rem .5rem .26rem; background: rgb(38 35 42 / .84); color: #ECEDEA;
+  font: 600 .8rem/1.15 var(--f-texto, system-ui); letter-spacing: .01em;
+}
+.vv-rotulo small { bottom: -.1rem; display: none; }
+.vv-rotulo.pico b { padding-bottom: 1.25rem; }
+.vv-rotulo.pico small { display: block; bottom: 19px; color: #C9C6CD; font: 400 .72rem/1 var(--f-texto, system-ui); }
+.vv-rotulo.foces b { background: rgb(176 24 78 / .9); }
+.vv-rotulo.casa b { background: var(--fucsia, #C81D5A); color: #fff; font-weight: 700; }
+.vv-rotulo.pueblo b { background: rgb(38 35 42 / .66); font-weight: 400; }
+.vv-sobria .vv-rotulo.pico b { padding-bottom: .26rem; }
+.vv-sobria .vv-rotulo.pico small { display: none; }
+
+.vv-pista {
+  position: absolute; z-index: 5; left: 50%; bottom: clamp(26px, 5vw, 56px); transform: translateX(-50%);
+  margin: 0; padding: .45rem .8rem; background: rgb(38 35 42 / .84); color: #ECEDEA;
+  font: 600 .82rem/1.2 var(--f-texto, system-ui); white-space: nowrap; pointer-events: none;
+  transition: opacity .5s linear;
+}
+.vv-pista.vv-fuera { opacity: 0; }
+.vv:not([data-estado]) .vv-pista, .vv[data-estado="cargando"] .vv-pista { opacity: 0; }
+
+.vv-fps { position: absolute; z-index: 6; top: 8px; right: 8px; padding: .2rem .45rem; background: rgb(0 0 0 / .6); color: #9f9; font: 12px/1.2 ui-monospace, monospace; }
+
+/* la barra: punto de vista, hora y nieve */
+.vv-barra {
+  display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1.4rem;
+  padding: .9rem 0 .2rem; font: 400 .95rem/1.3 var(--f-texto, system-ui);
+}
+.vv-modos { display: inline-flex; border: 1px solid var(--linea, rgb(236 237 234 / .2)); }
+.vv-barra button {
+  min-height: 44px; padding: .55rem .95rem; border: 0; background: transparent; color: inherit; cursor: pointer;
+  font: 600 .9rem/1 var(--f-texto, system-ui); transition: background-color .2s, color .2s;
+}
+.vv-barra button:hover { background: rgb(236 237 234 / .08); }
+.vv-barra button[aria-pressed="true"] { background: var(--niebla, #EEF0EC); color: var(--pizarra, #26232A); }
+.vv-barra button:focus-visible { outline: 3px solid var(--fucsia-clara, #F383AA); outline-offset: 2px; }
+.vv:not([data-estado="3d"]) .vv-modos { display: none; }
+.vv-nieve, .vv-ahora { border: 1px solid var(--linea, rgb(236 237 234 / .2)) !important; }
+.vv-reloj { display: inline-flex; align-items: center; gap: .7rem; }
+.vv-hora { display: inline-flex; align-items: center; gap: .6rem; }
+.vv-hora span { font-weight: 600; }
+.vv-hora input { width: clamp(9rem, 22vw, 15rem); min-height: 44px; accent-color: var(--fucsia-clara, #F383AA); cursor: pointer; }
+.vv-estado { margin: 0; color: var(--texto-claro-suave, #C9C6CD); flex: 1 1 16rem; }
+.vv-estado b { font: 900 1.35rem/1 var(--f-nombre, sans-serif); color: var(--texto-claro, #ECEDEA); letter-spacing: .02em; }
+
+.vv-pie { display: flex; flex-direction: column; gap: .3rem; padding-top: .5rem; font: 400 .84rem/1.45 var(--f-texto, system-ui); color: var(--texto-claro-suave, #C9C6CD); }
+.vv-creditos { font-size: .76rem; opacity: .9; }
+.vv-nota-nieve { color: var(--texto-claro, #ECEDEA); }
+
+@media (max-width: 760px) {
+  .vv-barra { gap: .55rem .8rem; }
+  .vv-modos { width: 100%; }
+  .vv-modos button { flex: 1; }
+  .vv-reloj { width: 100%; }
+  .vv-hora { flex: 1; }
+  .vv-hora input { width: 100%; flex: 1; }
+  .vv-rotulo b { font-size: .74rem; }
+}

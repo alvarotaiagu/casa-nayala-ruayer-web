@@ -1,0 +1,1168 @@
+{
+  "version": 1,
+  "esquema": "orientativo",
+  "nota": "La casa por dentro, ESQUEMA ORIENTATIVO hecho sin plano ni croquis (2026-12-16), solo con sus 80 fotos de Booking (casi todas a 375 px) y la ortofoto PNOA del IGN. El Catastro estaba caído por mantenimiento ese día (OVC e INSPIRE, de 15.15 a 19.00): ni la superficie ni el número de plantas están comprobados. Cada estancia y cada medida dice si es «deducido» (sale de una foto, con su razón) o «inventado» (puesto para que el esquema se entienda). Cuando llegue un croquis de la dueña, solo cambia este fichero. Coordenadas en metros por dentro de los muros: x de oeste (0) a este (largo), a lo largo de la cumbrera; z de norte (0, la calle, donde el terreno está alto) a sur (fondo, el valle y la terraza). y = 0 es el suelo de la planta baja.",
+  "deducciones": [
+    {
+      "que": "Casa de piedra entre medianeras, con tejado de teja a dos aguas y tres velux en cada faldón",
+      "deducido": true,
+      "razon": "Fotos 10 y 24 (la casa: piedra, teja, velux y chimenea) y ortofoto PNOA (seis velux en dos filas sobre la casa del pin de Booking, pegada a otras dos)."
+    },
+    {
+      "que": "Dos plantas: la de abajo con techos de vigas de madera y la de arriba bajo el tejado",
+      "deducido": true,
+      "razon": "Dormitorios azul y mostaza, cocina y baños con vigas y tablas (05, 06, 07, 42); salón-comedor y dormitorio de cuatro camas con el techo inclinado y velux (59-73)."
+    },
+    {
+      "que": "Por la calle (norte) se entra arriba; por el sur, a la terraza, abajo",
+      "deducido": true,
+      "razon": "El terreno baja unos 4 m de norte a sur bajo la casa (MDT05 del IGN). La puerta de la foto 10 está bajo el alero y arriba hay una puerta con letrero de salida junto a la escalera (51, 64, 66)."
+    },
+    {
+      "que": "El baño de la pared de roca, contra la ladera",
+      "deducido": true,
+      "razon": "Su pared es roca viva encalada (43, 46): la parte norte de la planta baja queda contra el monte."
+    },
+    {
+      "que": "Medidas de la casa: unos 10,6 × 11,6 m por fuera",
+      "deducido": true,
+      "razon": "Medidas sobre la ortofoto PNOA a 5 cm/px (tejado de 10,5 m a lo largo de la cumbrera y unos 12 m de fondo con los aleros). Sin Catastro: por confirmar."
+    },
+    {
+      "que": "Dónde va cada estancia, las puertas, los tabiques y las ventanas de abajo",
+      "inventado": true,
+      "razon": "No hay plano. Se han puesto para que el esquema se entienda, respetando lo que enseñan las fotos (la escalera llega arriba junto a la puerta de salida; el pasillo estrecho con tres peldaños; la cocina alargada con la pared de piedra)."
+    },
+    {
+      "que": "Lo que no sale en ninguna foto (dos huecos de la planta baja)",
+      "inventado": true,
+      "razon": "Se dejan rayados, sin nombre: no se sabe qué hay. ¿La chimenea? ¿El guardaesquís?"
+    }
+  ],
+  "medidas": {
+    "largo": 9.4,
+    "fondo": 10.4,
+    "muro": 0.6,
+    "tabique": 0.1,
+    "forjado": 0.25,
+    "altoBaja": 2.55,
+    "rodilleraNorte": 2.2,
+    "rodilleraSur": 1.0,
+    "cumbrera": 3.7,
+    "zCumbrera": 3.8,
+    "tejado": 0.24,
+    "vuelo": 0.35,
+    "corte": 1.3,
+    "razones": {
+      "largo": "deducido: 10,5 m de tejado en la ortofoto menos dos medianeras de 0,6",
+      "fondo": "deducido: unos 12,3 m de tejado con aleros en la ortofoto",
+      "zCumbrera": "deducido: en la ortofoto el faldón norte (unos 5 m) es más corto que el sur (6,5 m)",
+      "rodilleraNorte": "deducido: la puerta de la calle (foto 10) está bajo el alero, así que el muro norte de arriba pasa de 2 m",
+      "rodilleraSur": "deducido: muro bajo, a la altura del sofá y de las cabeceras (59, 69-72)",
+      "muro": "inventado: el grueso corriente de un muro de piedra de casa vieja; desde fuera no se mide",
+      "altoBaja": "inventado: altura normal de una planta con vigas (05, 06, 07)",
+      "cumbrera": "inventado: la que sale con las dos pendientes iguales (unos 22°)"
+    }
+  },
+  "plantas": {
+    "baja": {
+      "nombre": "Planta baja",
+      "y": 0
+    },
+    "alta": {
+      "nombre": "Bajo el tejado",
+      "y": 2.8
+    }
+  },
+  "estancias": [
+    {
+      "id": "salon-comedor",
+      "nombre": "Salón-comedor bajo el tejado",
+      "rotulo": "Salón-comedor",
+      "planta": "alta",
+      "rect": [
+        0,
+        0,
+        5.15,
+        10.4
+      ],
+      "suelo": "laminadoCalido",
+      "foto": "buhardilla",
+      "fotos": [
+        59,
+        61,
+        62,
+        63,
+        64,
+        65,
+        66,
+        51
+      ],
+      "rotuloEn": [
+        3.2,
+        6.6
+      ],
+      "deducido": true,
+      "razon": "Techo a dos aguas con velux a los dos lados, mesa larga con mantel de flores, aparador contra la pared del fondo, sofás contra el muro bajo; la escalera llega aquí con barandilla de balaustres y junto a ella la puerta con letrero de salida (51, 62-66). El tamaño, inventado."
+    },
+    {
+      "id": "dormitorio-cuatro",
+      "nombre": "Dormitorio de cuatro camas bajo los velux",
+      "rotulo": "Cuatro camas",
+      "planta": "alta",
+      "rect": [
+        5.25,
+        0,
+        9.4,
+        10.4
+      ],
+      "suelo": "laminadoClaro",
+      "foto": "dormitorio-cuatro",
+      "fotos": [
+        69,
+        70,
+        71,
+        72,
+        73
+      ],
+      "rotuloEn": [
+        6.6,
+        7.6
+      ],
+      "deducido": true,
+      "razon": "Techo inclinado con velux, cuatro camas con colchas de cuadros y las cabeceras contra la pared de piedra del hastial, puertecillas en el muro bajo (69-73). Que esté al este del salón y su tamaño, inventados."
+    },
+    {
+      "id": "cocina",
+      "nombre": "Cocina",
+      "rotulo": "Cocina",
+      "planta": "baja",
+      "rect": [
+        1.2,
+        0,
+        4.4,
+        4.3
+      ],
+      "suelo": "laminadoGris",
+      "foto": "cocina",
+      "fotos": [
+        7,
+        48,
+        52,
+        60,
+        68,
+        67
+      ],
+      "rotuloEn": [
+        2.8,
+        2.2
+      ],
+      "deducido": true,
+      "razon": "Cocina alargada con muebles blancos, encimera de madera, horno, nevera, lavavajillas y lavadora, una pared larga de piedra y techo de vigas; desde ella, una mesita alta con dos taburetes junto a la puerta del pasillo (07, 48, 52, 60, 68, 79). Su sitio, inventado."
+    },
+    {
+      "id": "bano-piedra",
+      "nombre": "Baño de la pared de roca",
+      "rotulo": "Baño",
+      "planta": "baja",
+      "rect": [
+        4.5,
+        0,
+        5.9,
+        4.3
+      ],
+      "suelo": "baldosaMadera",
+      "foto": "banos",
+      "fotos": [
+        43,
+        46,
+        45
+      ],
+      "rotuloEn": [
+        5.2,
+        2.4
+      ],
+      "deducido": true,
+      "razon": "Baño estrecho con una pared de roca viva encalada, inodoro, lavabo con mueble y ducha (43, 45, 46). Que la roca sea la ladera del norte, deducido; el sitio exacto, inventado."
+    },
+    {
+      "id": "escaleras",
+      "nombre": "Entrada, pasillo y escalera",
+      "rotulo": "Escalera",
+      "planta": "baja",
+      "rect": [
+        0,
+        4.4,
+        9.4,
+        5.4
+      ],
+      "rects": [
+        [
+          3.4,
+          5.5,
+          4.8,
+          10.4
+        ],
+        [
+          0,
+          0.5,
+          1.1,
+          4.3
+        ]
+      ],
+      "suelo": "laminadoGris",
+      "foto": "escaleras",
+      "fotos": [
+        44,
+        55,
+        40,
+        47,
+        79,
+        50
+      ],
+      "rotuloEn": [
+        4.1,
+        5.9
+      ],
+      "deducido": true,
+      "razon": "Pasillo estrecho con zócalo de tablas, puertas a los dos lados y tres peldaños; escalera de madera recta junto a una pared de piedra que sube a la buhardilla; entrada con puerta de madera (40, 44, 47, 50, 55, 79). La planta del pasillo, inventada."
+    },
+    {
+      "id": "dormitorio-azul",
+      "nombre": "Dormitorio azul",
+      "rotulo": "Dormitorio azul",
+      "planta": "baja",
+      "rect": [
+        0,
+        5.5,
+        3.3,
+        10.4
+      ],
+      "suelo": "maderaOscura",
+      "foto": "dormitorio-azul",
+      "fotos": [
+        5,
+        75,
+        77,
+        49
+      ],
+      "rotuloEn": [
+        1.6,
+        8.6
+      ],
+      "deducido": true,
+      "razon": "Cama de matrimonio con colcha azul y cabecero de tela de flores azules, mesillas blancas, silla, techo de vigas y ventana con visillo (05, 75, 77). Que dé al sur, inventado."
+    },
+    {
+      "id": "dormitorio-mostaza",
+      "nombre": "Dormitorio mostaza",
+      "rotulo": "Dormitorio mostaza",
+      "planta": "baja",
+      "rect": [
+        4.9,
+        5.5,
+        7.5,
+        10.4
+      ],
+      "suelo": "maderaOscura",
+      "foto": "dormitorio-mostaza",
+      "fotos": [
+        6,
+        41,
+        58,
+        4
+      ],
+      "rotuloEn": [
+        6.2,
+        8.4
+      ],
+      "deducido": true,
+      "razon": "Cama de matrimonio con manta mostaza, la cabecera contra una pared de piedra con un tubo por encima, armario de madera, techo de vigas y ventana a la izquierda (06, 41, 58). Su sitio, inventado."
+    },
+    {
+      "id": "bano",
+      "nombre": "Baño de suelo de barro",
+      "rotulo": "Baño",
+      "planta": "baja",
+      "nivel": 0.45,
+      "rect": [
+        7.6,
+        5.5,
+        9.4,
+        8.2
+      ],
+      "suelo": "barro",
+      "foto": "banos",
+      "fotos": [
+        42,
+        54
+      ],
+      "rotuloEn": [
+        8.5,
+        6.9
+      ],
+      "deducido": true,
+      "razon": "Suelo de baldosa de barro, azulejo blanco y mostaza, ducha de esquina, lavabo de pie y mueble-espejo de madera, techo de vigas (42, 54). Su sitio y el escalón, inventados."
+    },
+    {
+      "id": "balcon",
+      "nombre": "La terraza sobre el valle",
+      "rotulo": "Terraza",
+      "planta": "fuera",
+      "rect": [
+        0.6,
+        11.0,
+        8.6,
+        14.2
+      ],
+      "suelo": "losas",
+      "foto": "balcon",
+      "fotos": [
+        78,
+        53
+      ],
+      "rotuloEn": [
+        5.6,
+        12.9
+      ],
+      "deducido": true,
+      "razon": "Terraza enlosada de pizarra con barandilla de madera sobre el valle, banco de piedra con cojines fucsia junto a una puerta de piedra con tejadillo, mesa con mantel de flores, banco blanco y sombrilla (53, 78). Que esté al sur, abajo, y su tamaño, inventados."
+    }
+  ],
+  "sinFotos": [
+    {
+      "planta": "baja",
+      "rect": [
+        6.0,
+        0,
+        9.4,
+        4.3
+      ],
+      "nivel": 0,
+      "nota": "Nada en las fotos. ¿Bodega, la chimenea, el guardaesquís? Por preguntar."
+    },
+    {
+      "planta": "baja",
+      "rect": [
+        7.6,
+        8.3,
+        9.4,
+        10.4
+      ],
+      "nivel": 0.45,
+      "nota": "Nada en las fotos. Por preguntar."
+    }
+  ],
+  "suelosSinNombre": [],
+  "pasillo": {
+    "peldanos": {
+      "desde": 7.0,
+      "hasta": 7.6,
+      "n": 3,
+      "sube": 0.45
+    },
+    "nivelEste": 0.45
+  },
+  "escalera": {
+    "x0": 0.05,
+    "x1": 1.05,
+    "zPie": 4.3,
+    "zCabeza": 0.5,
+    "peldanos": 14,
+    "razon": "deducido: escalera recta de madera junto a una pared de piedra (44), barandilla de balaustres arriba (55, 66)"
+  },
+  "tabiques": [
+    {
+      "planta": "baja",
+      "eje": "z",
+      "en": 4.35,
+      "desde": 1.15,
+      "hasta": 9.4,
+      "huecos": [
+        [
+          3.5,
+          4.3
+        ],
+        [
+          4.55,
+          5.05
+        ],
+        [
+          6.2,
+          6.9
+        ]
+      ],
+      "nota": "pasillo / banda norte: puertas de cocina, baño de roca y lo sin fotos"
+    },
+    {
+      "planta": "baja",
+      "eje": "z",
+      "en": 5.45,
+      "desde": 0,
+      "hasta": 9.4,
+      "huecos": [
+        [
+          2.6,
+          3.3
+        ],
+        [
+          3.4,
+          4.8
+        ],
+        [
+          7.9,
+          8.6
+        ]
+      ],
+      "piedra": {
+        "cara": 1,
+        "desde": 4.9,
+        "hasta": 7.5
+      },
+      "nota": "pared de piedra (06): la cabecera del dormitorio mostaza"
+    },
+    {
+      "planta": "baja",
+      "eje": "x",
+      "en": 1.15,
+      "desde": 0,
+      "hasta": 4.35
+    },
+    {
+      "planta": "baja",
+      "eje": "x",
+      "en": 4.45,
+      "desde": 0,
+      "hasta": 4.35
+    },
+    {
+      "planta": "baja",
+      "eje": "x",
+      "en": 5.95,
+      "desde": 0,
+      "hasta": 4.35
+    },
+    {
+      "planta": "baja",
+      "eje": "x",
+      "en": 3.35,
+      "desde": 5.45,
+      "hasta": 10.4
+    },
+    {
+      "planta": "baja",
+      "eje": "x",
+      "en": 4.85,
+      "desde": 5.45,
+      "hasta": 10.4,
+      "huecos": [
+        [
+          7.7,
+          8.5
+        ]
+      ]
+    },
+    {
+      "planta": "baja",
+      "eje": "x",
+      "en": 7.55,
+      "desde": 5.45,
+      "hasta": 10.4
+    },
+    {
+      "planta": "baja",
+      "eje": "z",
+      "en": 8.25,
+      "desde": 7.55,
+      "hasta": 9.4
+    },
+    {
+      "planta": "alta",
+      "eje": "x",
+      "en": 5.2,
+      "perfil": true,
+      "huecos": [
+        [
+          3.1,
+          4.0
+        ]
+      ],
+      "nota": "la pared del aparador (62) separa el salón del dormitorio"
+    }
+  ],
+  "huecos": {
+    "norte": [
+      {
+        "tipo": "puerta",
+        "planta": "alta",
+        "desde": 1.25,
+        "hasta": 2.2,
+        "y0": 0,
+        "y1": 2.05,
+        "deducido": true,
+        "razon": "la puerta de la calle bajo el alero (10) y la puerta con letrero de salida junto a la escalera (51, 64)"
+      },
+      {
+        "tipo": "ventana",
+        "planta": "alta",
+        "desde": 2.8,
+        "hasta": 3.75,
+        "y0": 0.85,
+        "y1": 1.75,
+        "dintel": true,
+        "deducido": true,
+        "razon": "ventana con dintel de madera y visillo de rombos junto a la puerta (09, 00, 10)"
+      }
+    ],
+    "sur": [
+      {
+        "tipo": "ventana",
+        "planta": "baja",
+        "desde": 1.1,
+        "hasta": 2.2,
+        "y0": 0.95,
+        "y1": 2.0,
+        "razon": "deducido que tiene ventana (05, 75); el sitio, inventado"
+      },
+      {
+        "tipo": "puerta",
+        "planta": "baja",
+        "desde": 3.65,
+        "hasta": 4.55,
+        "y0": 0,
+        "y1": 2.05,
+        "tejadillo": true,
+        "razon": "deducido: puerta en muro de piedra con tejadillo de madera que sale a la terraza (78); el sitio, inventado"
+      },
+      {
+        "tipo": "ventana",
+        "planta": "baja",
+        "desde": 5.6,
+        "hasta": 6.8,
+        "y0": 1.0,
+        "y1": 2.0,
+        "razon": "deducido que tiene ventana (06); el sitio, inventado"
+      }
+    ]
+  },
+  "velux": {
+    "norte": [
+      3.15,
+      5.4,
+      7.65
+    ],
+    "sur": [
+      2.05,
+      4.9,
+      7.05
+    ],
+    "ancho": 0.66,
+    "largo": 1.0,
+    "razon": "deducido: seis puntos en la ortofoto PNOA, medidos desde el borde oeste del tejado (menos el muro)"
+  },
+  "chimenea": {
+    "x0": 9.45,
+    "x1": 10.0,
+    "z0": 2.5,
+    "z1": 3.2,
+    "sobre": 0.9,
+    "razon": "deducido: chimenea en un extremo del tejado (10, 24); de qué es (¿la chimenea de Booking?), por confirmar"
+  },
+  "terraza": {
+    "rect": [
+      0.6,
+      11.0,
+      8.6,
+      14.2
+    ],
+    "barandilla": 1.0,
+    "banco": {
+      "desde": 1.2,
+      "hasta": 3.4,
+      "fondo": 0.5,
+      "alto": 0.45
+    },
+    "mesa": {
+      "en": [
+        6.2,
+        12.7
+      ],
+      "ancho": 1.7,
+      "fondo": 0.85
+    }
+  },
+  "muebles": [
+    {
+      "tipo": "mesaLarga",
+      "planta": "alta",
+      "en": [
+        3.05,
+        5.9
+      ],
+      "largo": 2.4,
+      "ancho": 1.0
+    },
+    {
+      "tipo": "silla",
+      "planta": "alta",
+      "en": [
+        2.3,
+        5.0
+      ],
+      "giro": 90
+    },
+    {
+      "tipo": "silla",
+      "planta": "alta",
+      "en": [
+        2.3,
+        5.9
+      ],
+      "giro": 90
+    },
+    {
+      "tipo": "silla",
+      "planta": "alta",
+      "en": [
+        2.3,
+        6.8
+      ],
+      "giro": 90
+    },
+    {
+      "tipo": "silla",
+      "planta": "alta",
+      "en": [
+        3.8,
+        5.0
+      ],
+      "giro": -90
+    },
+    {
+      "tipo": "silla",
+      "planta": "alta",
+      "en": [
+        3.8,
+        5.9
+      ],
+      "giro": -90
+    },
+    {
+      "tipo": "silla",
+      "planta": "alta",
+      "en": [
+        3.8,
+        6.8
+      ],
+      "giro": -90
+    },
+    {
+      "tipo": "silla",
+      "planta": "alta",
+      "en": [
+        3.05,
+        7.45
+      ],
+      "giro": 180
+    },
+    {
+      "tipo": "aparador",
+      "planta": "alta",
+      "en": [
+        4.87,
+        5.9
+      ],
+      "giro": -90,
+      "largo": 1.9
+    },
+    {
+      "tipo": "sofa",
+      "planta": "alta",
+      "en": [
+        2.1,
+        9.95
+      ],
+      "giro": 180,
+      "largo": 1.75
+    },
+    {
+      "tipo": "mesaBaja",
+      "planta": "alta",
+      "en": [
+        2.1,
+        8.75
+      ]
+    },
+    {
+      "tipo": "sofa",
+      "planta": "alta",
+      "en": [
+        4.55,
+        8.9
+      ],
+      "giro": -90,
+      "largo": 1.6
+    },
+    {
+      "tipo": "butaca",
+      "planta": "alta",
+      "en": [
+        1.55,
+        7.6
+      ],
+      "giro": 120
+    },
+    {
+      "tipo": "lamparaPie",
+      "planta": "alta",
+      "en": [
+        0.5,
+        9.4
+      ]
+    },
+    {
+      "tipo": "lamparaPie",
+      "planta": "alta",
+      "en": [
+        4.75,
+        7.3
+      ]
+    },
+    {
+      "tipo": "camaSola",
+      "planta": "alta",
+      "en": [
+        8.42,
+        1.85
+      ],
+      "giro": -90
+    },
+    {
+      "tipo": "camaSola",
+      "planta": "alta",
+      "en": [
+        8.42,
+        3.25
+      ],
+      "giro": -90
+    },
+    {
+      "tipo": "camaSola",
+      "planta": "alta",
+      "en": [
+        8.42,
+        4.65
+      ],
+      "giro": -90
+    },
+    {
+      "tipo": "camaSola",
+      "planta": "alta",
+      "en": [
+        8.42,
+        6.05
+      ],
+      "giro": -90
+    },
+    {
+      "tipo": "mueblito",
+      "planta": "alta",
+      "en": [
+        5.6,
+        1.0
+      ],
+      "giro": 90
+    },
+    {
+      "tipo": "perchero",
+      "planta": "alta",
+      "en": [
+        5.75,
+        2.2
+      ]
+    },
+    {
+      "tipo": "encimera",
+      "planta": "baja",
+      "en": [
+        2.8,
+        0.33
+      ],
+      "largo": 3.0,
+      "giro": 0,
+      "horno": -0.9,
+      "fregadero": 0.4
+    },
+    {
+      "tipo": "nevera",
+      "planta": "baja",
+      "en": [
+        4.05,
+        1.2
+      ],
+      "giro": -90
+    },
+    {
+      "tipo": "lavadora",
+      "planta": "baja",
+      "en": [
+        1.55,
+        1.25
+      ],
+      "giro": 90
+    },
+    {
+      "tipo": "mesita",
+      "planta": "baja",
+      "en": [
+        1.55,
+        3.3
+      ],
+      "giro": 90
+    },
+    {
+      "tipo": "taburete",
+      "planta": "baja",
+      "en": [
+        2.05,
+        3.0
+      ]
+    },
+    {
+      "tipo": "taburete",
+      "planta": "baja",
+      "en": [
+        2.05,
+        3.65
+      ]
+    },
+    {
+      "tipo": "inodoro",
+      "planta": "baja",
+      "en": [
+        5.2,
+        0.35
+      ],
+      "giro": 0
+    },
+    {
+      "tipo": "lavaboMueble",
+      "planta": "baja",
+      "en": [
+        5.62,
+        1.4
+      ],
+      "giro": -90
+    },
+    {
+      "tipo": "ducha",
+      "planta": "baja",
+      "en": [
+        5.48,
+        3.83
+      ],
+      "lado": 0.8
+    },
+    {
+      "tipo": "cama",
+      "planta": "baja",
+      "en": [
+        1.3,
+        6.55
+      ],
+      "giro": 0,
+      "colcha": "azul"
+    },
+    {
+      "tipo": "mesilla",
+      "planta": "baja",
+      "en": [
+        0.3,
+        5.8
+      ]
+    },
+    {
+      "tipo": "mesilla",
+      "planta": "baja",
+      "en": [
+        2.3,
+        5.8
+      ]
+    },
+    {
+      "tipo": "silla",
+      "planta": "baja",
+      "en": [
+        2.85,
+        9.7
+      ],
+      "giro": 200
+    },
+    {
+      "tipo": "cama",
+      "planta": "baja",
+      "en": [
+        6.2,
+        6.55
+      ],
+      "giro": 0,
+      "colcha": "mostaza"
+    },
+    {
+      "tipo": "mesilla",
+      "planta": "baja",
+      "en": [
+        5.2,
+        5.8
+      ]
+    },
+    {
+      "tipo": "mesilla",
+      "planta": "baja",
+      "en": [
+        7.2,
+        5.8
+      ]
+    },
+    {
+      "tipo": "armario",
+      "planta": "baja",
+      "en": [
+        7.2,
+        9.4
+      ],
+      "giro": -90
+    },
+    {
+      "tipo": "duchaEsquina",
+      "planta": "baja",
+      "en": [
+        8.95,
+        5.95
+      ],
+      "lado": 0.8
+    },
+    {
+      "tipo": "lavaboPie",
+      "planta": "baja",
+      "en": [
+        9.15,
+        7.35
+      ],
+      "giro": -90
+    },
+    {
+      "tipo": "inodoro",
+      "planta": "baja",
+      "en": [
+        7.95,
+        7.85
+      ],
+      "giro": 180
+    },
+    {
+      "tipo": "felpudo",
+      "planta": "baja",
+      "en": [
+        4.1,
+        9.9
+      ]
+    }
+  ],
+  "materiales": {
+    "piedra": {
+      "color": "#9a9184",
+      "textura": "piedra"
+    },
+    "piedraDentro": {
+      "color": "#a39a8c",
+      "textura": "piedra"
+    },
+    "roca": {
+      "color": "#d8cdb9",
+      "textura": "roca"
+    },
+    "yeso": {
+      "color": "#efece6"
+    },
+    "zocaloTablas": {
+      "color": "#b8b2a8",
+      "textura": "tablasV"
+    },
+    "teja": {
+      "color": "#8f4e36",
+      "textura": "teja"
+    },
+    "tejaCanto": {
+      "color": "#6e3a28"
+    },
+    "techo": {
+      "color": "#f2f0ec"
+    },
+    "forjado": {
+      "color": "#6b4a32"
+    },
+    "corte": {
+      "color": "#26232A"
+    },
+    "laminadoCalido": {
+      "color": "#b9794a",
+      "textura": "tablas"
+    },
+    "laminadoClaro": {
+      "color": "#d2a77a",
+      "textura": "tablas"
+    },
+    "laminadoGris": {
+      "color": "#8f8175",
+      "textura": "tablas"
+    },
+    "maderaOscura": {
+      "color": "#6a4128",
+      "textura": "tablas"
+    },
+    "barro": {
+      "color": "#b5623a",
+      "textura": "baldosa"
+    },
+    "baldosaMadera": {
+      "color": "#c49866",
+      "textura": "tablas"
+    },
+    "losas": {
+      "color": "#6e6a66",
+      "textura": "losas"
+    },
+    "rayado": {
+      "color": "#d9d5ce",
+      "textura": "rayado"
+    },
+    "madera": {
+      "color": "#b07a45"
+    },
+    "maderaPino": {
+      "color": "#c98f52"
+    },
+    "maderaBarandilla": {
+      "color": "#6b4227"
+    },
+    "maderaPuerta": {
+      "color": "#5a3820"
+    },
+    "marco": {
+      "color": "#6b4a30"
+    },
+    "vidrio": {
+      "color": "#bcd3de",
+      "opacidad": 0.35
+    },
+    "velux": {
+      "color": "#3b4a57"
+    },
+    "blanco": {
+      "color": "#f1efea"
+    },
+    "negro": {
+      "color": "#24221f"
+    },
+    "metal": {
+      "color": "#b7babd"
+    },
+    "mantelFlores": {
+      "color": "#f3ece6",
+      "textura": "flores"
+    },
+    "colchaAzul": {
+      "color": "#2f4a7a"
+    },
+    "colchaMostaza": {
+      "color": "#d39a32"
+    },
+    "sabana": {
+      "color": "#f4f2ee"
+    },
+    "colchaCuadros": {
+      "color": "#f3efea",
+      "textura": "cuadros"
+    },
+    "cabeceroFlores": {
+      "color": "#d6dde8",
+      "textura": "floresAzules"
+    },
+    "sofa": {
+      "color": "#cdbb9f"
+    },
+    "cojinVerde": {
+      "color": "#6e8a5a"
+    },
+    "fucsia": {
+      "color": "#C81D5A"
+    },
+    "azulejo": {
+      "color": "#f3f1ec"
+    },
+    "azulejoMostaza": {
+      "color": "#d9a15a"
+    },
+    "cesped": {
+      "color": "#7a9a4e"
+    },
+    "pantalla": {
+      "color": "#f3ead8"
+    },
+    "cojinGris": {
+      "color": "#a3a3a0"
+    },
+    "hojas": {
+      "color": "#d5d9d2",
+      "textura": "hojas"
+    },
+    "lona": {
+      "color": "#8a7f76"
+    },
+    "piedraCanto": {
+      "color": "#8b867f"
+    },
+    "pizarraTejadillo": {
+      "color": "#3d3a40"
+    },
+    "floresAzules": {
+      "color": "#e7ecf2",
+      "textura": "floresAzules"
+    }
+  },
+  "vista": {
+    "fov": 30,
+    "giro": -26,
+    "giroMax": 58,
+    "etapas": [
+      {
+        "nombre": "Por fuera",
+        "elev": 24
+      },
+      {
+        "nombre": "Bajo el tejado",
+        "elev": 50
+      },
+      {
+        "nombre": "Planta baja",
+        "elev": 52
+      }
+    ],
+    "retrato": {
+      "giro": -14
+    }
+  },
+  "luz": {
+    "cielo": "#fff6ea",
+    "suelo": "#8a7d70",
+    "intensidadCielo": 2.2,
+    "sol": "#ffe3bf",
+    "intensidadSol": 2.0,
+    "haciaElSol": [
+      -0.55,
+      0.78,
+      0.62
+    ]
+  }
+}

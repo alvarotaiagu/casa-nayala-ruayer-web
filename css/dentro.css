@@ -1,0 +1,118 @@
+/* ------------------------------------------------------------------
+   Casa Nayala · «La casa por dentro» (agente Dentro)
+   Solo lee las variables de css/estilo.css. La figura #dentro viene con `hidden`; js/dentro/arranque.js la enseña
+   cuando hay WebGL y la monta con una de dos formas:
+   - .dentro-pista: la figura se alarga (alto fijado por JS en px, 3,2 veces el escenario) y el escenario se queda
+     pegado bajo la cabecera mientras la niebla baja por la casa con el scroll.
+   - .dentro-quieto (Sobria, movimiento reducido o sin sticky posible): un lienzo de proporción fija y los tres
+     botones de planta.
+   Alturas siempre en px desde JS o por proporción: nada de vh/svh.
+   ------------------------------------------------------------------ */
+#dentro.dentro-pista,
+#dentro.dentro-quieto { aspect-ratio: auto; }
+
+.dentro-escenario {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  gap: .9rem;
+}
+.dentro-pista .dentro-escenario {
+  position: sticky;
+  top: var(--dentro-arriba, 5rem);
+  height: var(--dentro-alto, 560px);
+}
+
+/* ---------- los tres niveles ---------- */
+.dentro-cabeza { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1.4rem; }
+.dentro-niveles {
+  display: inline-flex; padding: .25rem; gap: .2rem;
+  border: 1px solid var(--linea); border-radius: var(--radio);
+  background: rgb(0 0 0 / .18);
+}
+.dentro-nivel {
+  display: inline-flex; align-items: center; gap: .45rem;
+  min-height: 2.5rem; padding: .3rem .95rem .3rem .4rem;
+  border: 0; border-radius: var(--radio); background: transparent; color: inherit;
+  font: 600 .92rem/1 var(--f-texto); cursor: pointer; white-space: nowrap;
+  transition: background-color .25s var(--curva), color .25s var(--curva);
+}
+.dentro-nivel-n {
+  display: grid; place-items: center; width: 1.7rem; height: 1.7rem; border-radius: 50%;
+  font: 900 1.05rem/1 var(--f-nombre); background: rgb(236 237 234 / .1);
+}
+.dentro-nivel:hover:not(:disabled) { background: rgb(236 237 234 / .08); }
+.dentro-nivel[aria-pressed="true"] { background: var(--niebla); color: var(--pizarra); }
+.dentro-nivel[aria-pressed="true"] .dentro-nivel-n { background: var(--fucsia); color: #fff; }
+.dentro-nivel:disabled { opacity: .55; cursor: default; }
+.dentro-nivel:focus-visible { outline: 2px solid var(--foco); outline-offset: 2px; }
+.dentro-mira { margin: 0; max-width: 60ch; font-size: .95rem; line-height: 1.4; color: var(--texto-suave); }
+
+/* ---------- el lienzo y sus rótulos ---------- */
+.dentro-lienzo { position: relative; min-height: 0; overflow: clip; border-radius: .25rem; }
+.dentro-quieto .dentro-lienzo { aspect-ratio: 16 / 10; }
+.dentro-canvas {
+  position: absolute; inset: 0; width: 100%; height: 100%; display: block;
+  touch-action: pan-y;              /* arriba y abajo, la página; a los lados, la casa gira */
+  cursor: grab;
+}
+.girando .dentro-canvas { cursor: grabbing; }
+.dentro-rotulos { position: absolute; inset: 0; pointer-events: none; }
+.dentro-rotulo {
+  position: absolute; left: 0; top: 0;
+  display: inline-flex; align-items: center; gap: .4rem;
+  min-height: 2.25rem; padding: .35rem .8rem .35rem .6rem;
+  border: 1px solid rgb(236 237 234 / .22); border-radius: var(--radio);
+  background: var(--pizarra); color: var(--niebla);
+  font: 600 .86rem/1.1 var(--f-texto); white-space: nowrap;
+  pointer-events: auto; cursor: pointer;
+  box-shadow: 0 6px 16px -8px rgb(0 0 0 / .55);
+  transition: background-color .2s var(--curva), color .2s var(--curva);
+}
+.dentro-rotulo[hidden] { display: none; }
+.dentro-rotulo-punto { width: .55rem; height: .55rem; border-radius: 50%; background: var(--fucsia); flex: none; }
+.dentro-rotulo:hover, .dentro-rotulo.es-activo { background: var(--fucsia); color: #fff; border-color: var(--fucsia); }
+.dentro-rotulo:hover .dentro-rotulo-punto, .dentro-rotulo.es-activo .dentro-rotulo-punto { background: #fff; }
+.dentro-rotulo:focus-visible { outline: 2px solid var(--fucsia-clara); outline-offset: 2px; }
+
+.dentro-carga {
+  position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: .8rem;
+  margin: 0; font-size: .95rem; color: var(--texto-suave);
+}
+.dentro-carga-niebla {
+  width: 7rem; height: 1.4rem; border-radius: 50%;
+  background: radial-gradient(closest-side, rgb(238 240 236 / .55), rgb(238 240 236 / 0));
+  animation: dentro-respira 2.4s ease-in-out infinite alternate;
+}
+@keyframes dentro-respira { from { opacity: .45; transform: scaleX(.85); } to { opacity: 1; transform: scaleX(1.1); } }
+.dentro-fps { position: absolute; left: .5rem; top: .5rem; padding: .2rem .4rem; font: 12px/1.2 ui-monospace, monospace; background: rgb(0 0 0 / .6); color: #fff; }
+
+/* ---------- el pie: el aviso del esquema, el gesto y qué sale de las fotos ---------- */
+.dentro-pie { position: relative; display: flex; flex-wrap: wrap; align-items: baseline; gap: .3rem 1.6rem; font-size: .9rem; line-height: 1.45; color: var(--texto-suave); }
+.dentro-pie p { margin: 0; }
+.dentro-aviso strong { color: var(--texto-claro); font-weight: 600; }
+.dentro-que summary { cursor: pointer; color: var(--acento-texto); text-decoration: underline; text-underline-offset: .2em; }
+.dentro-que summary:focus-visible { outline: 2px solid var(--foco); outline-offset: 2px; }
+.dentro-que ul { margin: .7rem 0 0; padding: 0; list-style: none; display: grid; gap: .55rem; max-width: 75ch; }
+.dentro-que li b { display: inline-block; margin-right: .35rem; padding: .05rem .45rem; border-radius: var(--radio); font-size: .75rem; font-weight: 600; letter-spacing: .02em; background: rgb(236 237 234 / .12); color: var(--texto-claro); }
+.dentro-que li.es-supuesto b { background: var(--fucsia-clara); color: var(--pizarra); }
+.dentro-que li span { color: var(--texto-claro-suave); opacity: .85; }
+/* en la pista el escenario tiene alto fijo: la lista se abre encima del lienzo, no lo empuja */
+.dentro-pista .dentro-que[open] ul {
+  position: absolute; left: 0; right: 0; bottom: calc(100% + .5rem); z-index: 3;
+  max-height: min(26rem, calc(var(--dentro-alto, 560px) - 9rem)); overflow: auto;
+  padding: 1rem 1.1rem; border-radius: .4rem; background: var(--pizarra-2); box-shadow: 0 18px 40px -18px rgb(0 0 0 / .7);
+}
+
+@media (max-width: 700px) {
+  .dentro-escenario { gap: .6rem; }
+  .dentro-quieto .dentro-lienzo { aspect-ratio: 4 / 5; }
+  .dentro-niveles { width: 100%; }
+  .dentro-nivel { flex: 1 1 0; justify-content: center; padding: .3rem .5rem .3rem .3rem; font-size: .82rem; white-space: normal; text-align: left; line-height: 1.1; }
+  .dentro-mira { font-size: .88rem; }
+  .dentro-gesto { display: none; }          /* lo dice ya la entradilla de la sección */
+  .dentro-rotulo { font-size: .8rem; min-height: 2rem; padding: .3rem .65rem .3rem .5rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .dentro-carga-niebla { animation: none; opacity: .8; }
+  .dentro-nivel, .dentro-rotulo { transition: none; }
+}

@@ -1,0 +1,64 @@
+/* ------------------------------------------------------------------
+   Casa Nayala · portada B · «Al final de las Foces» (agente Web; del boceto ref/bocetos/css/b.css)
+   Detrás, la foto del valle (08) a pantalla completa. Delante, en un canvas,
+   los cortes del relieve real de las Foces de Ruayer en perspectiva; al
+   bajar se avanza por la garganta y, cuando las paredes se acaban, queda el
+   valle. Con movimiento: 4,2 pantallas de viaje fijado.
+   En el móvil (390×844, 375×667): el horizonte del canvas sube (42 % del
+   alto), el camino no baja del 56 % y el texto y el contador van abajo.
+   ------------------------------------------------------------------ */
+.portada-b { position: relative; background: var(--pizarra); color: var(--niebla); }
+.portada-b .pb-escena { position: relative; height: var(--alto); overflow: hidden; }
+.con-movimiento .portada-b { height: calc(var(--alto) * 4.2); }
+.con-movimiento .portada-b .pb-escena { position: sticky; top: 0; touch-action: pan-y; }
+.pb-fondo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 52%; will-change: transform; }
+.con-movimiento .pb-fondo { transform: scale(1.14); }
+.pb-foces { position: absolute; inset: 0; width: 100%; height: 100%; }
+
+.pb-texto { position: absolute; z-index: 3; left: clamp(1.1rem, 5vw, 4.5rem); bottom: clamp(1.6rem, calc(var(--alto) * .08), 4rem); max-width: 36rem; }
+.pb-antetitulo { margin: 0 0 .9rem; font-weight: 600; font-size: .98rem; color: var(--fucsia-clara); }
+.pb-texto h1 { margin: 0 0 1rem; font: 900 clamp(4.4rem, 9.5vw, 9.4rem)/.84 var(--f-nombre); text-transform: uppercase; letter-spacing: .005em; text-wrap: balance; }
+.pb-entrada { margin: 0 0 1.8rem; max-width: 33ch; color: #D6D3DA; font-size: 1.1rem; }
+.pb-texto .boton.linea { color: var(--niebla); }
+.pb-texto .boton.linea:hover { background: rgb(238 240 236 / .1); }
+
+.pb-contador {
+  position: absolute; z-index: 3; right: clamp(1.1rem, 5vw, 4.5rem); bottom: clamp(1.6rem, calc(var(--alto) * .08), 4rem);
+  margin: 0; text-align: right; font-size: .92rem; color: #CFCCD4; opacity: 0; pointer-events: none;
+}
+.pb-contador b { display: block; font: 900 clamp(2.6rem, 4.4vw, 3.8rem)/.9 var(--f-nombre); color: var(--niebla); font-variant-numeric: tabular-nums; }
+.pb-contador span { display: block; margin-top: .2rem; color: var(--fucsia-clara); font-weight: 600; }
+
+.pb-pin {
+  position: absolute; z-index: 2; left: 0; top: 0; margin: 0; padding: .35rem .7rem; border-radius: var(--radio);
+  background: var(--fucsia); color: #fff; font: 600 .85rem/1 var(--f-texto); white-space: nowrap;
+  transform: translate(-50%, -140%); opacity: 0; pointer-events: none;
+}
+
+.pb-velo { position: absolute; inset: auto 0 0 0; height: 48%; z-index: 2; opacity: 0; pointer-events: none;
+  background: linear-gradient(to top, rgb(30 27 33 / .86), rgb(30 27 33 / .5) 45%, transparent); }
+.pb-llegada {
+  position: absolute; z-index: 3; left: clamp(1.1rem, 5vw, 4.5rem); right: clamp(1.1rem, 5vw, 4.5rem);
+  bottom: clamp(1.4rem, calc(var(--alto) * .06), 3.2rem);
+  display: flex; align-items: flex-end; justify-content: space-between; gap: 2rem; opacity: 0; visibility: hidden;
+}
+.pb-llegada p { margin: 0; max-width: 34ch; font: 900 clamp(2.2rem, 4.2vw, 3.6rem)/.92 var(--f-nombre); text-transform: uppercase; }
+.pb-llegada p span { display: block; margin-top: .6rem; font: 400 1.02rem/1.45 var(--f-texto); text-transform: none; color: #DAD7DE; }
+.pb-texto :focus-visible, .pb-llegada :focus-visible { --foco: var(--fucsia-clara); }
+
+@media (max-width: 760px) {
+  .pb-texto { right: clamp(1.1rem, 5vw, 4.5rem); }
+  .pb-texto h1 { font-size: clamp(3.6rem, 17vw, 5.4rem); }
+  .pb-entrada { font-size: 1.02rem; margin-bottom: 1.3rem; }
+  /* el contador ocupa el sitio del texto, que ya se ha ido cuando él aparece (10-16 % del viaje) */
+  .pb-contador { left: clamp(1.1rem, 5vw, 4.5rem); right: auto; text-align: left; bottom: clamp(1.6rem, calc(var(--alto) * .06), 3rem); }
+  .pb-llegada { flex-direction: column; align-items: flex-start; gap: 1.1rem; }
+}
+@media (max-width: 760px) and (max-height: 700px) { .pb-entrada { display: none; } }
+
+/* sin movimiento (o sin JS): sin viaje; el valle con el texto sobre un velo */
+html:not(.con-movimiento) .pb-foces, html:not(.con-movimiento) .pb-contador, html:not(.con-movimiento) .pb-llegada, html:not(.con-movimiento) .pb-pin { display: none; }
+html:not(.con-movimiento) .pb-velo, .pb-sin-datos .pb-velo { opacity: 1; height: 64%; }
+.pb-sin-datos .pb-foces, .pb-sin-datos .pb-contador { display: none; }
+/* con movimiento, hasta que llegan los cortes: un velo de pizarra sobre la foto (no se ve la foto «sin garganta») */
+.con-movimiento .portada-b:not(.lista) .pb-fondo { opacity: .35; }

@@ -1,0 +1,83 @@
+{
+ "desde": {
+  "nombre": "Casa Nayala (Ruayer)",
+  "lat": 43.054654,
+  "lon": -5.549834
+ },
+ "fecha": "2026-12-16",
+ "fuente": "Rutas en coche de OSRM sobre OpenStreetMap (© colaboradores de OSM, ODbL); destinos de Nominatim. Tiempos sin tráfico: orientativos.",
+ "sitios": [
+  {
+   "nombre": "Felechosa",
+   "tipo": "pueblo",
+   "km": 15.1,
+   "minutos": 23,
+   "lat": 43.103407,
+   "lon": -5.508051,
+   "osm": "node/2741724990"
+  },
+  {
+   "nombre": "Cabañaquinta",
+   "tipo": "pueblo",
+   "km": 17.5,
+   "minutos": 29,
+   "lat": 43.152407,
+   "lon": -5.625775,
+   "osm": "relation/19605979"
+  },
+  {
+   "nombre": "Estación de Fuentes de Invierno",
+   "tipo": "esqui",
+   "km": 29.3,
+   "minutos": 37,
+   "lat": 43.063482,
+   "lon": -5.39392,
+   "osm": "node/6192528911"
+  },
+  {
+   "nombre": "Estación de San Isidro",
+   "tipo": "esqui",
+   "km": 29.6,
+   "minutos": 36,
+   "lat": 43.065399,
+   "lon": -5.386231,
+   "osm": "node/4416677341"
+  },
+  {
+   "nombre": "Pola de Lena",
+   "tipo": "pueblo",
+   "km": 44.8,
+   "minutos": 55,
+   "lat": 43.142172,
+   "lon": -5.874316,
+   "osm": "relation/19611832"
+  },
+  {
+   "nombre": "Oviedo",
+   "tipo": "ciudad",
+   "km": 59.5,
+   "minutos": 59,
+   "lat": 43.353345,
+   "lon": -5.87951,
+   "osm": "relation/346397"
+  },
+  {
+   "nombre": "Gijón",
+   "tipo": "ciudad",
+   "km": 77.8,
+   "minutos": 72,
+   "lat": 43.544942,
+   "lon": -5.66275,
+   "osm": "relation/345576"
+  },
+  {
+   "nombre": "Aeropuerto de Asturias",
+   "tipo": "aeropuerto",
+   "km": 103.9,
+   "minutos": 89,
+   "lat": 43.561619,
+   "lon": -6.03091,
+   "osm": "way/35951935"
+  }
+ ]
+}

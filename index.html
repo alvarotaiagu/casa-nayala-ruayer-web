@@ -1,0 +1,579 @@
+<!doctype html>
+<!--
+  Casa Nayala (Ruayer, Aller, Asturias). PROPUESTA de web, sin publicar: no la ha encargado el negocio.
+  Datos de Google, Booking (vía ViaMichelin), OSM y el GPX oficial del PR-AS 31 (ref/DATOS-NAYALA.md);
+  lo que falta, «por confirmar» (PENDIENTES.md). Concepto y mapa de secciones: README.md.
+-->
+<!-- Con ?revision sale el mando de la reunión (portada y versión); sin él, la web sale limpia con la portada A. solo-mando -->
+<html lang="es" class="sin-js">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Casa Nayala · Ruayer, Aller (Asturias)</title>
+<meta name="description" content="Casa de piedra entera en Ruayer (Aller, Asturias), a 840 metros: tres dormitorios, dos baños, chimenea, balcón de madera sobre el valle y el PR-AS 31 en la puerta. Admite perro.">
+<meta name="theme-color" content="#26232A">
+<meta property="og:title" content="Casa Nayala · Ruayer, Aller">
+<meta property="og:description" content="Casa de piedra entera a 840 metros, con el valle del Aller en la ventana.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_ES">
+<meta property="og:image" content="img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<link rel="icon" href="marca/favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.json">
+<link rel="preload" href="fuentes/smooch-sans-latin-900-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fuentes/gantari-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" as="image" href="img/valle-1920.webp" imagesrcset="img/valle-800.webp 800w, img/valle-1280.webp 1280w, img/valle-1920.webp 1920w, img/valle-2400.webp 2400w" imagesizes="(max-aspect-ratio: 4/3) 173vh, 130vw" fetchpriority="high"><!-- solo-portada-a --><!-- permitido: imagesizes es el ancho de la foto, no un alto -->
+<link rel="stylesheet" href="fuentes/fuentes.css">
+<link rel="stylesheet" href="css/estilo.css">
+<link rel="stylesheet" href="css/portada-a.css" id="css-portada">
+<link rel="stylesheet" href="css/dentro.css">
+<link rel="stylesheet" href="css/valle.css">
+<script>
+  /* Bloqueante y corto: el estado antes del primer pintado. */
+  (function () {
+    var h = document.documentElement, q = new URLSearchParams(location.search);
+    h.classList.remove('sin-js'); h.classList.add('js');
+    // el alto de la pantalla en px: lo rehace solo un cambio de tamaño de verdad (no la barra del móvil)
+    h.style.setProperty('--alto', innerHeight + 'px');
+    // recargar a media portada: siempre desde arriba (salvo #ancla)
+    if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+    if (!location.hash) window.scrollTo(0, 0);
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) h.classList.add('con-movimiento');
+    h.dataset.portada = 'a';
+    // MANDO DE MAQUETA (no viaja al cliente): solo con ?revision. La elección vive en la URL, nada en localStorage.
+    if (q.has('revision')) {
+      h.classList.add('revision');
+      // MANDO DE PORTADA
+      if (q.get('portada') === 'b') {
+        h.dataset.portada = 'b';
+        var l = document.getElementById('css-portada'); if (l) l.href = 'css/portada-b.css';
+      }
+      // /MANDO DE PORTADA
+      if (q.get('version') === 'sobria') h.classList.add('sobria');
+    }
+    // /MANDO DE MAQUETA
+  })();
+</script>
+</head>
+<body>
+<a class="saltar" href="#casa">Saltar al contenido</a>
+
+<!-- ============ CABECERA ============ -->
+<header class="cab" id="cab">
+  <a class="marca" href="#portada" aria-label="Casa Nayala, al principio">
+    <svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path d="M6 44 L23 21 L32 32 L41 19 L58 44 Z" fill="currentColor"/><path d="M15 57 L32 46 L49 57 Z" class="marca-tejado"/></svg>
+    <span>Casa Nayala</span>
+  </a>
+  <nav class="menu" id="menu" aria-label="Secciones">
+    <ul>
+      <li><a href="#casa">La casa</a></li>
+      <li><a href="#estancias">Estancias</a></li>
+      <li><a href="#ruta">La ruta</a></li>
+      <li><a href="#perro">Con perro</a></li>
+      <li><a href="#alrededor">Alrededor</a></li>
+      <li class="menu-solo-movil"><a href="#contacto">Contacto</a></li>
+    </ul>
+  </nav>
+  <a class="boton cab-boton" href="#reservar">Ver fechas</a>
+  <button class="menu-boton" id="menu-boton" type="button" aria-expanded="false" aria-controls="menu"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-list"/></svg><span class="vh">Menú</span></button>
+</header>
+
+<main id="contenido">
+  <!-- ============ 0 · PORTADA (A o B; la elegida monta su CSS y su JS) ============ -->
+  <section class="portada" id="portada" aria-label="Portada">
+<!-- PORTADA A -->
+    <div class="portada-a">
+      <div class="pa-escena">
+        <div class="pa-lamina">
+          <img class="pa-foto" src="img/valle-1920.webp" srcset="img/valle-800.webp 800w, img/valle-1280.webp 1280w, img/valle-1920.webp 1920w, img/valle-2400.webp 2400w" sizes="(max-aspect-ratio: 4/3) 173vh, 130vw" width="3000" height="2250" alt="El valle desde la casa: prados, bosque y montes bajo el cielo azul, con el tejado de pizarra de la casina de delante y su remate de piedra" fetchpriority="high"><!-- permitido: sizes es el ancho de la foto, no un alto -->
+          <svg class="pa-nombre" viewBox="0 0 3000 2250" preserveAspectRatio="none" aria-hidden="true" focusable="false"><g class="pa-grupo"><text x="1500" y="900" text-anchor="middle" font-size="1000">NAYALA</text></g></svg>
+          <img class="pa-tierra" src="img/valle-1920.webp" srcset="img/valle-800.webp 800w, img/valle-1280.webp 1280w, img/valle-1920.webp 1920w, img/valle-2400.webp 2400w" sizes="(max-aspect-ratio: 4/3) 173vh, 130vw" width="3000" height="2250" alt="" aria-hidden="true"><!-- permitido: sizes es el ancho de la foto, no un alto -->
+        </div>
+        <svg class="pa-ventana" aria-hidden="true" focusable="false"></svg>
+        <div class="pa-velo" aria-hidden="true"></div>
+        <div class="pa-texto">
+          <p class="pa-antetitulo">Ruayer, Aller (Asturias)</p>
+          <h1>Casa Nayala</h1>
+          <p class="pa-entrada">Una casa de piedra entera, a 840 metros, con el valle del Aller en la ventana.</p>
+          <div class="botones">
+            <a class="boton" href="#reservar">Ver fechas</a>
+            <a class="boton linea" href="#casa">La casa</a>
+          </div>
+        </div>
+        <div class="pa-pie" aria-hidden="true">
+          <p>Al final de las Foces, a 840 metros <span>Tres dormitorios, chimenea y un balcón de madera sobre el valle.</span></p>
+          <a class="boton" href="#reservar" tabindex="-1">Ver fechas</a>
+        </div>
+      </div>
+    </div>
+<!-- /PORTADA A -->
+  </section>
+  <div class="fin-portada" id="fin-portada" aria-hidden="true"></div>
+
+  <!-- ============ 1 · LA CASA ============ -->
+  <section class="seccion casa" id="casa" aria-labelledby="casa-tit">
+    <div class="ancho casa-rejilla">
+      <div class="casa-texto">
+        <h2 class="titular" id="casa-tit">Una casa entera, a 840 metros</h2>
+        <p class="entradilla">Se alquila entera: tres dormitorios, dos baños con ducha, salón con chimenea y un balcón de madera sobre el valle del Aller. El PR-AS 31 pasa a nueve metros de la puerta.</p>
+        <dl class="cifras">
+          <div><dt>Dormitorios</dt><dd data-dato-num="dormitorios">3</dd></div>
+          <div><dt>Baños con ducha</dt><dd data-dato-num="banos">2</dd></div>
+          <div><dt>De altitud, en Ruayer</dt><dd><span data-dato-num="altitud">840</span> m</dd></div>
+          <div><dt>De la puerta al PR-AS 31</dt><dd><span data-dato-num="aPrAs31">9</span> m</dd></div>
+        </dl>
+        <p class="plazas"><b>Plazas:</b> <span class="por-confirmar" data-dato="plazas">por confirmar</span></p>
+      </div>
+      <figure class="casa-foto">
+        <img src="img/banco-1695.webp" srcset="img/banco-800.webp 800w, img/banco-1695.webp 1695w" sizes="(min-width: 960px) 52vw, 100vw" width="1695" height="1271" alt="El banco del balcón con cojines fucsia, la barandilla de madera y el valle verde" loading="lazy" decoding="async">
+      </figure>
+    </div>
+
+    <div class="ancho servicios">
+      <h3 class="servicios-tit">Lo que tiene</h3>
+      <div class="servicios-rejilla">
+        <section class="grupo grupo-dentro" aria-labelledby="g-dentro">
+          <h4 id="g-dentro">Dentro</h4>
+          <ul>
+            <li><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-chimenea"/></svg><b>Chimenea</b><span>En el salón, con televisión</span></li>
+            <li><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-cooking-pot"/></svg><b>Cocina equipada</b><span>Nevera, horno, microondas y lavavajillas</span></li>
+            <li><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-washing-machine"/></svg><b>Lavadora</b><span>Y ropa de cama y toallas</span></li>
+            <li><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-wifi-high"/></svg><b>Wifi</b><span>Gratis</span></li>
+          </ul>
+        </section>
+        <section class="grupo grupo-fuera" aria-labelledby="g-fuera">
+          <h4 id="g-fuera">Fuera</h4>
+          <ul>
+            <li><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-mirador"/></svg><b>Balcón de madera</b><span>Con vistas a la montaña y al río</span></li>
+            <li><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-patio"/></svg><b>Jardín y patio</b><span>Tumbonas, sombrillas y muebles de exterior</span></li>
+            <li><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-barbacoa"/></svg><b>Barbacoa</b><span>Para comer al aire libre</span></li>
+          </ul>
+        </section>
+        <figure class="grupo-foto">
+          <img src="img/galeria/fuera-1-800.webp" srcset="img/galeria/fuera-1-800.webp 800w, img/galeria/fuera-1-1600.webp 1600w" sizes="(min-width: 960px) 30vw, 100vw" width="800" height="1015" alt="Una ventana de piedra de la casa con una mesa y sillas de enea delante" loading="lazy" decoding="async">
+        </figure>
+        <section class="grupo grupo-ir" aria-labelledby="g-ir">
+          <h4 id="g-ir">Para ir y venir</h4>
+          <ul>
+            <li><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-car"/></svg><b>Aparcamiento</b><span>Y aparcamiento de bicis</span></li>
+            <li><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-montana"/></svg><b>Guardaesquís</b><span>Fuentes de Invierno y San Isidro, a menos de 40 minutos en coche</span></li>
+            <li><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-dog"/></svg><b>Admite perro</b><span>Con cesta y cuencos. <a href="#perro">Con perro</a></span></li>
+          </ul>
+        </section>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 2 · LA CASA POR DENTRO (3D del agente Dentro) ============ -->
+  <section class="seccion dentro-sec con-perfil" id="por-dentro" aria-labelledby="dentro-tit">
+    <div class="ancho">
+      <h2 class="titular" id="dentro-tit">La casa por dentro</h2>
+      <p class="entradilla">Gírala y toca una estancia para ver sus fotos.</p>
+    </div>
+    <figure id="dentro" class="tres-d" hidden></figure>
+    <!-- sin 3D (o mientras llega): las estancias, que abren sus fotos -->
+    <div class="ancho dentro-respaldo">
+      <ul class="respaldo-estancias">
+        <li><button type="button" data-abre="buhardilla">Buhardilla<small>Comedor y salón</small></button></li>
+        <li><button type="button" data-abre="cocina">Cocina</button></li>
+        <li><button type="button" data-abre="dormitorio-azul">Dormitorio azul</button></li>
+        <li><button type="button" data-abre="dormitorio-mostaza">Dormitorio mostaza</button></li>
+        <li><button type="button" data-abre="dormitorio-cuatro">Cuatro camas<small>Bajo los velux</small></button></li>
+        <li><button type="button" data-abre="banos">Baños</button></li>
+        <li><button type="button" data-abre="escaleras">Escaleras</button></li>
+        <li><button type="button" data-abre="balcon">Balcón</button></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============ 3 · ESTANCIAS (galería por estancias; el visor abre por NOMBRE) ============ -->
+  <section class="seccion estancias-sec" id="estancias" aria-labelledby="estancias-tit">
+    <div class="ancho estancias-cab">
+      <h2 class="titular" id="estancias-tit">Habitación por habitación</h2>
+      <p class="entradilla">Toca una foto para verla más grande.</p>
+      <p class="provisional" role="note">Fotos provisionales: son las de Booking, a su tamaño. Faltan los originales de la dueña. <!-- solo-mando --></p>
+    </div>
+    <!-- GALERIA -->
+    <nav class="estancias-indice" aria-label="Estancias">
+      <ul>
+        <li><a href="#e-buhardilla" data-estancia="e-buhardilla">Buhardilla</a></li>
+        <li><a href="#e-cocina" data-estancia="e-cocina">Cocina</a></li>
+        <li><a href="#e-dormitorio-azul" data-estancia="e-dormitorio-azul">Dormitorio azul</a></li>
+        <li><a href="#e-dormitorio-mostaza" data-estancia="e-dormitorio-mostaza">Dormitorio mostaza</a></li>
+        <li><a href="#e-dormitorio-cuatro" data-estancia="e-dormitorio-cuatro">Dormitorio de cuatro camas</a></li>
+        <li><a href="#e-banos" data-estancia="e-banos">Baños</a></li>
+        <li><a href="#e-escaleras" data-estancia="e-escaleras">Escaleras y pasillos</a></li>
+        <li><a href="#e-balcon" data-estancia="e-balcon">Balcón</a></li>
+        <li><a href="#e-fuera" data-estancia="e-fuera">Fuera</a></li>
+      </ul>
+    </nav>
+    <div class="estancias">
+      <section class="estancia" id="e-buhardilla" aria-labelledby="t-buhardilla">
+        <header class="estancia-cab"><h3 id="t-buhardilla">Buhardilla</h3><p>Comedor y salón bajo las vigas</p></header>
+        <div class="estancia-fotos">
+          <button class="foto foto-h" type="button" data-foto="buhardilla-1" data-grande="img/galeria/buhardilla-1.webp" data-gw="500" data-gh="375" aria-label="Ver: La buhardilla: la mesa larga del comedor con mantel de flores y sillas de madera, bajo el techo inclinado"><img src="img/galeria/buhardilla-1.webp" sizes="380px" width="500" height="375" alt="La buhardilla: la mesa larga del comedor con mantel de flores y sillas de madera, bajo el techo inclinado" loading="lazy" decoding="async"></button>
+          <button class="foto foto-h" type="button" data-foto="buhardilla-2" data-grande="img/galeria/buhardilla-2.webp" data-gw="500" data-gh="375" aria-label="Ver: La buhardilla de punta a punta: el comedor, el aparador y el salón al fondo"><img src="img/galeria/buhardilla-2.webp" sizes="380px" width="500" height="375" alt="La buhardilla de punta a punta: el comedor, el aparador y el salón al fondo" loading="lazy" decoding="async"></button>
+          <button class="foto foto-h" type="button" data-foto="buhardilla-3" data-grande="img/galeria/buhardilla-3.webp" data-gw="500" data-gh="375" aria-label="Ver: El comedor de la buhardilla con el aparador de madera y el espejo redondo"><img src="img/galeria/buhardilla-3.webp" sizes="380px" width="500" height="375" alt="El comedor de la buhardilla con el aparador de madera y el espejo redondo" loading="lazy" decoding="async"></button>
+          <button class="foto foto-h" type="button" data-foto="buhardilla-4" data-grande="img/galeria/buhardilla-4.webp" data-gw="500" data-gh="375" aria-label="Ver: El salón de la buhardilla: sofá, mesa baja y lámpara de pie"><img src="img/galeria/buhardilla-4.webp" sizes="380px" width="500" height="375" alt="El salón de la buhardilla: sofá, mesa baja y lámpara de pie" loading="lazy" decoding="async"></button>
+          <button class="foto foto-h" type="button" data-foto="buhardilla-5" data-grande="img/galeria/buhardilla-5.webp" data-gw="500" data-gh="375" aria-label="Ver: El aparador de madera con lámparas y el espejo redondo, junto al comedor"><img src="img/galeria/buhardilla-5.webp" sizes="380px" width="500" height="375" alt="El aparador de madera con lámparas y el espejo redondo, junto al comedor" loading="lazy" decoding="async"></button>
+          <button class="foto foto-h" type="button" data-foto="buhardilla-6" data-grande="img/galeria/buhardilla-6.webp" data-gw="500" data-gh="375" aria-label="Ver: La barandilla de madera de la escalera que sube a la buhardilla, junto a la mesa"><img src="img/galeria/buhardilla-6.webp" sizes="380px" width="500" height="375" alt="La barandilla de madera de la escalera que sube a la buhardilla, junto a la mesa" loading="lazy" decoding="async"></button>
+          <button class="foto foto-h" type="button" data-foto="buhardilla-7" data-grande="img/galeria/buhardilla-7.webp" data-gw="500" data-gh="375" aria-label="Ver: Libros y una lámpara sobre el aparador de la buhardilla"><img src="img/galeria/buhardilla-7.webp" sizes="380px" width="500" height="375" alt="Libros y una lámpara sobre el aparador de la buhardilla" loading="lazy" decoding="async"></button>
+          <button class="foto foto-h" type="button" data-foto="buhardilla-8" data-grande="img/galeria/buhardilla-8.webp" data-gw="500" data-gh="375" aria-label="Ver: Tazas de flores y una cafetera amarilla sobre la mesa"><img src="img/galeria/buhardilla-8.webp" sizes="380px" width="500" height="375" alt="Tazas de flores y una cafetera amarilla sobre la mesa" loading="lazy" decoding="async"></button>
+        </div>
+      </section>
+      <section class="estancia" id="e-cocina" aria-labelledby="t-cocina">
+        <header class="estancia-cab"><h3 id="t-cocina">Cocina</h3><p>Con lavavajillas, nevera y horno</p></header>
+        <div class="estancia-fotos">
+          <button class="foto foto-v" type="button" data-foto="cocina-1" data-grande="img/galeria/cocina-1.webp" data-gw="375" data-gh="500" aria-label="Ver: La cocina: encimera, cocina y nevera, con la pared de piedra"><img src="img/galeria/cocina-1.webp" sizes="375px" width="375" height="500" alt="La cocina: encimera, cocina y nevera, con la pared de piedra" loading="lazy" decoding="async"></button>
+          <button class="foto foto-h" type="button" data-foto="cocina-2" data-grande="img/galeria/cocina-2.webp" data-gw="500" data-gh="375" aria-label="Ver: La cocina con la nevera, el microondas y los muebles blancos"><img src="img/galeria/cocina-2.webp" sizes="380px" width="500" height="375" alt="La cocina con la nevera, el microondas y los muebles blancos" loading="lazy" decoding="async"></button>
+          <button class="foto foto-h" type="button" data-foto="cocina-3" data-grande="img/galeria/cocina-3.webp" data-gw="500" data-gh="375" aria-label="Ver: La encimera de la cocina con el horno y el microondas"><img src="img/galeria/cocina-3.webp" sizes="380px" width="500" height="375" alt="La encimera de la cocina con el horno y el microondas" loading="lazy" decoding="async"></button>
+          <button class="foto foto-v" type="button" data-foto="cocina-4" data-grande="img/galeria/cocina-4.webp" data-gw="375" data-gh="500" aria-label="Ver: La cocina vista desde la puerta, con la nevera y una mesa pequeña"><img src="img/galeria/cocina-4.webp" sizes="375px" width="375" height="500" alt="La cocina vista desde la puerta, con la nevera y una mesa pequeña" loading="lazy" decoding="async"></button>
+          <button class="foto foto-v" type="button" data-foto="cocina-5" data-grande="img/galeria/cocina-5.webp" data-gw="375" data-gh="500" aria-label="Ver: La cocina: horno, encimera y nevera bajo las vigas"><img src="img/galeria/cocina-5.webp" sizes="375px" width="375" height="500" alt="La cocina: horno, encimera y nevera bajo las vigas" loading="lazy" decoding="async"></button>
+        </div>
+      </section>
+      <section class="estancia" id="e-dormitorio-azul" aria-labelledby="t-dormitorio-azul">
+        <header class="estancia-cab"><h3 id="t-dormitorio-azul">Dormitorio azul</h3><p>Cama de matrimonio</p></header>
+        <div class="estancia-fotos">
+          <button class="foto foto-h" type="button" data-foto="dormitorio-azul-1" data-grande="img/galeria/dormitorio-azul-1-1600.webp" data-gw="1600" data-gh="1200" aria-label="Ver: El dormitorio azul: cama de matrimonio con colcha azul, cabecero de azulejos pintados y ventana"><img src="img/galeria/dormitorio-azul-1-800.webp" srcset="img/galeria/dormitorio-azul-1-800.webp 800w, img/galeria/dormitorio-azul-1-1600.webp 1600w" sizes="380px" width="800" height="600" alt="El dormitorio azul: cama de matrimonio con colcha azul, cabecero de azulejos pintados y ventana" loading="lazy" decoding="async"></button>
+          <button class="foto foto-h" type="button" data-foto="dormitorio-azul-2" data-grande="img/galeria/dormitorio-azul-2-1695.webp" data-gw="1695" data-gh="1271" aria-label="Ver: El dormitorio azul con la cama de matrimonio, las mesillas y el perchero"><img src="img/galeria/dormitorio-azul-2-800.webp" srcset="img/galeria/dormitorio-azul-2-800.webp 800w, img/galeria/dormitorio-azul-2-1695.webp 1695w" sizes="380px" width="800" height="600" alt="El dormitorio azul con la cama de matrimonio, las mesillas y el perchero" loading="lazy" decoding="async"></button>
+          <button class="foto foto-v" type="button" data-foto="dormitorio-azul-3" data-grande="img/galeria/dormitorio-azul-3-953.webp" data-gw="953" data-gh="1271" aria-label="Ver: El dormitorio azul visto desde la puerta, bajo las vigas de madera"><img src="img/galeria/dormitorio-azul-3-953.webp" sizes="380px" width="953" height="1271" alt="El dormitorio azul visto desde la puerta, bajo las vigas de madera" loading="lazy" decoding="async"></button>
+          <button class="foto foto-h" type="button" data-foto="dormitorio-azul-4" data-grande="img/galeria/dormitorio-azul-4.webp" data-gw="500" data-gh="375" aria-label="Ver: La colcha azul con bombones de bienvenida sobre la cama"><img src="img/galeria/dormitorio-azul-4.webp" sizes="380px" width="500" height="375" alt="La colcha azul con bombones de bienvenida sobre la cama" loading="lazy" decoding="async"></button>
+        </div>
+      </section>
+      <section class="estancia" id="e-dormitorio-mostaza" aria-labelledby="t-dormitorio-mostaza">
+        <header class="estancia-cab"><h3 id="t-dormitorio-mostaza">Dormitorio mostaza</h3><p>Con la pared de piedra</p></header>
+        <div class="estancia-fotos">
+          <button class="foto foto-h" type="button" data-foto="dormitorio-mostaza-1" data-grande="img/galeria/dormitorio-mostaza-1.webp" data-gw="500" data-gh="375" aria-label="Ver: El dormitorio mostaza: cama con colcha amarilla delante de la pared de piedra"><img src="img/galeria/dormitorio-mostaza-1.webp" sizes="380px" width="500" height="375" alt="El dormitorio mostaza: cama con colcha amarilla delante de la pared de piedra" loading="lazy" decoding="async"></button>
+          <button class="foto foto-h" type="button" data-foto="dormitorio-mostaza-2" data-grande="img/galeria/dormitorio-mostaza-2.webp" data-gw="500" data-gh="375" aria-label="Ver: El dormitorio mostaza con la pared de piedra, la ventana y un cuadro"><img src="img/galeria/dormitorio-mostaza-2.webp" sizes="380px" width="500" height="375" alt="El dormitorio mostaza con la pared de piedra, la ventana y un cuadro" loading="lazy" decoding="async"></button>
+          <button class="foto foto-h" type="button" data-foto="dormitorio-mostaza-3" data-grande="img/galeria/dormitorio-mostaza-3.webp" data-gw="500" data-gh="375" aria-label="Ver: El dormitorio mostaza visto desde la cama, con la puerta y el armario"><img src="img/galeria/dormitorio-mostaza-3.webp" sizes="380px" width="500" height="375" alt="El dormitorio mostaza visto desde la cama, con la puerta y el armario" loading="lazy" decoding="async"></button>
+          <button class="foto foto-v" type="button" data-foto="dormitorio-mostaza-4" data-grande="img/galeria/dormitorio-mostaza-4.webp" data-gw="375" data-gh="500" aria-label="Ver: Cojines mostaza y bombones de bienvenida sobre la cama"><img src="img/galeria/dormitorio-mostaza-4.webp" sizes="375px" width="375" height="500" alt="Cojines mostaza y bombones de bienvenida sobre la cama" loading="lazy" decoding="async"></button>
+        </div>
+      </section>
+      <section class="estancia" id="e-dormitorio-cuatro" aria-labelledby="t-dormitorio-cuatro">
+        <header class="estancia-cab"><h3 id="t-dormitorio-cuatro">Dormitorio de cuatro camas</h3><p>Bajo los velux</p></header>
+        <div class="estancia-fotos">
+          <button class="foto foto-h" type="button" data-foto="dormitorio-cuatro-1" data-grande="img/galeria/dormitorio-cuatro-1.webp" data-gw="500" data-gh="375" aria-label="Ver: El dormitorio grande bajo el tejado: camas con colchas de rayas y ventanas velux"><img src="img/galeria/dormitorio-cuatro-1.webp" sizes="380px" width="500" height="375" alt="El dormitorio grande bajo el tejado: camas con colchas de rayas y ventanas velux" loading="lazy" decoding="async"></button>
+          <button class="foto foto-h" type="button" data-foto="dormitorio-cuatro-2" data-grande="img/galeria/dormitorio-cuatro-2.webp" data-gw="500" data-gh="375" aria-label="Ver: Dos de las camas del dormitorio grande, bajo los velux"><img src="img/galeria/dormitorio-cuatro-2.webp" sizes="380px" width="500" height="375" alt="Dos de las camas del dormitorio grande, bajo los velux" loading="lazy" decoding="async"></button>
+          <button class="foto foto-h" type="button" data-foto="dormitorio-cuatro-3" data-grande="img/galeria/dormitorio-cuatro-3.webp" data-gw="500" data-gh="375" aria-label="Ver: El dormitorio grande con las camas junto a la pared de piedra"><img src="img/galeria/dormitorio-cuatro-3.webp" sizes="380px" width="500" height="375" alt="El dormitorio grande con las camas junto a la pared de piedra" loading="lazy" decoding="async"></button>
+          <button class="foto foto-h" type="button" data-foto="dormitorio-cuatro-4" data-grande="img/galeria/dormitorio-cuatro-4.webp" data-gw="500" data-gh="375" aria-label="Ver: Camas con colchas de rayas de colores bajo el techo inclinado"><img src="img/galeria/dormitorio-cuatro-4.webp" sizes="380px" width="500" height="375" alt="Camas con colchas de rayas de colores bajo el techo inclinado" loading="lazy" decoding="async"></button>
+          <button class="foto foto-h" type="button" data-foto="dormitorio-cuatro-5" data-grande="img/galeria/dormitorio-cuatro-5.webp" data-gw="500" data-gh="375" aria-label="Ver: El dormitorio grande visto desde la otra punta"><img src="img/galeria/dormitorio-cuatro-5.webp" sizes="380px" width="500" height="375" alt="El dormitorio grande visto desde la otra punta" loading="lazy" decoding="async"></button>
+        </div>
+      </section>
+      <section class="estancia" id="e-banos" aria-labelledby="t-banos">
+        <header class="estancia-cab"><h3 id="t-banos">Baños</h3><p>Dos, con ducha</p></header>
+        <div class="estancia-fotos">
+          <button class="foto foto-v" type="button" data-foto="banos-1" data-grande="img/galeria/banos-1.webp" data-gw="392" data-gh="500" aria-label="Ver: Un baño: lavabo, ducha con mampara y suelo de barro"><img src="img/galeria/banos-1.webp" sizes="380px" width="392" height="500" alt="Un baño: lavabo, ducha con mampara y suelo de barro" loading="lazy" decoding="async"></button>
+          <button class="foto foto-v" type="button" data-foto="banos-2" data-grande="img/galeria/banos-2.webp" data-gw="375" data-gh="500" aria-label="Ver: El otro baño, con ducha de mampara, lavabo y ventana"><img src="img/galeria/banos-2.webp" sizes="375px" width="375" height="500" alt="El otro baño, con ducha de mampara, lavabo y ventana" loading="lazy" decoding="async"></button>
+          <button class="foto foto-v" type="button" data-foto="banos-3" data-grande="img/galeria/banos-3.webp" data-gw="375" data-gh="500" aria-label="Ver: La ducha con azulejos de hojas y una estantería"><img src="img/galeria/banos-3.webp" sizes="375px" width="375" height="500" alt="La ducha con azulejos de hojas y una estantería" loading="lazy" decoding="async"></button>
+          <button class="foto foto-v" type="button" data-foto="banos-4" data-grande="img/galeria/banos-4.webp" data-gw="375" data-gh="500" aria-label="Ver: Lavabo con espejo junto a la pared de piedra"><img src="img/galeria/banos-4.webp" sizes="375px" width="375" height="500" alt="Lavabo con espejo junto a la pared de piedra" loading="lazy" decoding="async"></button>
+          <button class="foto foto-v" type="button" data-foto="banos-5" data-grande="img/galeria/banos-5.webp" data-gw="375" data-gh="500" aria-label="Ver: El inodoro, entre la pared de piedra y el techo de madera"><img src="img/galeria/banos-5.webp" sizes="375px" width="375" height="500" alt="El inodoro, entre la pared de piedra y el techo de madera" loading="lazy" decoding="async"></button>
+        </div>
+      </section>
+      <section class="estancia" id="e-escaleras" aria-labelledby="t-escaleras">
+        <header class="estancia-cab"><h3 id="t-escaleras">Escaleras y pasillos</h3><p>De madera</p></header>
+        <div class="estancia-fotos">
+          <button class="foto foto-v" type="button" data-foto="escaleras-1" data-grande="img/galeria/escaleras-1.webp" data-gw="375" data-gh="500" aria-label="Ver: La escalera de madera junto a la pared de piedra"><img src="img/galeria/escaleras-1.webp" sizes="375px" width="375" height="500" alt="La escalera de madera junto a la pared de piedra" loading="lazy" decoding="async"></button>
+          <button class="foto foto-v" type="button" data-foto="escaleras-2" data-grande="img/galeria/escaleras-2.webp" data-gw="375" data-gh="500" aria-label="Ver: La escalera de madera con su barandilla torneada"><img src="img/galeria/escaleras-2.webp" sizes="375px" width="375" height="500" alt="La escalera de madera con su barandilla torneada" loading="lazy" decoding="async"></button>
+          <button class="foto foto-v" type="button" data-foto="escaleras-3" data-grande="img/galeria/escaleras-3.webp" data-gw="371" data-gh="500" aria-label="Ver: Lo alto de la escalera, con la pared de piedra y la barandilla"><img src="img/galeria/escaleras-3.webp" sizes="371px" width="371" height="500" alt="Lo alto de la escalera, con la pared de piedra y la barandilla" loading="lazy" decoding="async"></button>
+          <button class="foto foto-v" type="button" data-foto="escaleras-4" data-grande="img/galeria/escaleras-4.webp" data-gw="375" data-gh="500" aria-label="Ver: El pasillo entre puertas de madera, con la escalera al fondo"><img src="img/galeria/escaleras-4.webp" sizes="375px" width="375" height="500" alt="El pasillo entre puertas de madera, con la escalera al fondo" loading="lazy" decoding="async"></button>
+          <button class="foto foto-v" type="button" data-foto="escaleras-5" data-grande="img/galeria/escaleras-5.webp" data-gw="400" data-gh="500" aria-label="Ver: Un pasillo con un calendario antiguo colgado en la pared"><img src="img/galeria/escaleras-5.webp" sizes="380px" width="400" height="500" alt="Un pasillo con un calendario antiguo colgado en la pared" loading="lazy" decoding="async"></button>
+          <button class="foto foto-v" type="button" data-foto="escaleras-6" data-grande="img/galeria/escaleras-6.webp" data-gw="375" data-gh="500" aria-label="Ver: El pasillo con un reloj de pared y una mesita"><img src="img/galeria/escaleras-6.webp" sizes="375px" width="375" height="500" alt="El pasillo con un reloj de pared y una mesita" loading="lazy" decoding="async"></button>
+          <button class="foto foto-v" type="button" data-foto="escaleras-7" data-grande="img/galeria/escaleras-7.webp" data-gw="375" data-gh="500" aria-label="Ver: Una ventana con visillo de encaje y suelo de madera"><img src="img/galeria/escaleras-7.webp" sizes="375px" width="375" height="500" alt="Una ventana con visillo de encaje y suelo de madera" loading="lazy" decoding="async"></button>
+          <button class="foto foto-h" type="button" data-foto="escaleras-8" data-grande="img/galeria/escaleras-8.webp" data-gw="500" data-gh="375" aria-label="Ver: Las puertas de madera del portal"><img src="img/galeria/escaleras-8.webp" sizes="380px" width="500" height="375" alt="Las puertas de madera del portal" loading="lazy" decoding="async"></button>
+        </div>
+      </section>
+      <section class="estancia" id="e-balcon" aria-labelledby="t-balcon">
+        <header class="estancia-cab"><h3 id="t-balcon">Balcón</h3><p>De madera, sobre el valle</p></header>
+        <div class="estancia-fotos">
+          <button class="foto foto-h" type="button" data-foto="balcon-1" data-grande="img/banco-1695.webp" data-gw="1695" data-gh="1271" aria-label="Ver: El banco del balcón con cojines fucsia, la barandilla de madera y el valle verde"><img src="img/banco-800.webp" srcset="img/banco-800.webp 800w, img/banco-1695.webp 1695w" sizes="380px" width="800" height="600" alt="El banco del balcón con cojines fucsia, la barandilla de madera y el valle verde" loading="lazy" decoding="async"></button>
+          <button class="foto foto-h" type="button" data-foto="balcon-2" data-grande="img/balcon-1695.webp" data-gw="1695" data-gh="1271" aria-label="Ver: El balcón de madera con la mesa de mantel de flores y el valle al fondo"><img src="img/balcon-800.webp" srcset="img/balcon-800.webp 800w, img/balcon-1695.webp 1695w" sizes="380px" width="800" height="600" alt="El balcón de madera con la mesa de mantel de flores y el valle al fondo" loading="lazy" decoding="async"></button>
+        </div>
+      </section>
+      <section class="estancia" id="e-fuera" aria-labelledby="t-fuera">
+        <header class="estancia-cab"><h3 id="t-fuera">Fuera</h3><p>Piedra y madera</p></header>
+        <div class="estancia-fotos">
+          <button class="foto foto-v" type="button" data-foto="fuera-1" data-grande="img/galeria/fuera-1-1600.webp" data-gw="1600" data-gh="2030" aria-label="Ver: Una ventana de piedra de la casa con una mesa y sillas de enea delante"><img src="img/galeria/fuera-1-800.webp" srcset="img/galeria/fuera-1-800.webp 800w, img/galeria/fuera-1-1600.webp 1600w" sizes="380px" width="800" height="1015" alt="Una ventana de piedra de la casa con una mesa y sillas de enea delante" loading="lazy" decoding="async"></button>
+          <button class="foto foto-v" type="button" data-foto="fuera-2" data-grande="img/galeria/fuera-2.webp" data-gw="310" data-gh="500" aria-label="Ver: La casa de piedra vista desde arriba, con su tejado y sus velux, y los montes detrás"><img src="img/galeria/fuera-2.webp" sizes="310px" width="310" height="500" alt="La casa de piedra vista desde arriba, con su tejado y sus velux, y los montes detrás" loading="lazy" decoding="async"></button>
+          <button class="foto foto-h" type="button" data-foto="fuera-3" data-grande="img/galeria/fuera-3.webp" data-gw="500" data-gh="383" aria-label="Ver: El tejado con sus chimeneas y velux, visto desde el balcón, con el monte al fondo"><img src="img/galeria/fuera-3.webp" sizes="380px" width="500" height="383" alt="El tejado con sus chimeneas y velux, visto desde el balcón, con el monte al fondo" loading="lazy" decoding="async"></button>
+          <button class="foto foto-v" type="button" data-foto="fuera-4" data-grande="img/galeria/fuera-4.webp" data-gw="354" data-gh="500" aria-label="Ver: Una madreña con una maceta colgada en la pared de piedra"><img src="img/galeria/fuera-4.webp" sizes="354px" width="354" height="500" alt="Una madreña con una maceta colgada en la pared de piedra" loading="lazy" decoding="async"></button>
+          <button class="foto foto-v" type="button" data-foto="fuera-5" data-grande="img/galeria/fuera-5.webp" data-gw="375" data-gh="500" aria-label="Ver: Una madreña con plantas crasas en un hueco de la pared"><img src="img/galeria/fuera-5.webp" sizes="375px" width="375" height="500" alt="Una madreña con plantas crasas en un hueco de la pared" loading="lazy" decoding="async"></button>
+          <button class="foto foto-v" type="button" data-foto="fuera-6" data-grande="img/galeria/fuera-6.webp" data-gw="375" data-gh="500" aria-label="Ver: Una flor en un jarrón sobre un mantel de flores, junto a la ventana"><img src="img/galeria/fuera-6.webp" sizes="375px" width="375" height="500" alt="Una flor en un jarrón sobre un mantel de flores, junto a la ventana" loading="lazy" decoding="async"></button>
+        </div>
+      </section>
+    </div>
+    <!-- /GALERIA -->
+  </section>
+
+  <!-- ============ 4 · LO QUE VE LA VENTANA (3D del agente Valle) ============ -->
+  <section class="seccion ventana-sec con-perfil" id="ventana" aria-labelledby="ventana-tit">
+    <div class="ancho">
+      <h2 class="titular" id="ventana-tit">Lo que ve la ventana</h2>
+      <p class="entradilla">El valle de verdad, desde la casa: los picos con su nombre y el sol y la luna de ahora.</p>
+    </div>
+    <figure id="valle3d" class="tres-d" hidden></figure>
+    <!-- sin 3D (o mientras llega): la foto de la ventana -->
+    <figure class="ancho valle-respaldo">
+      <img src="img/valle-1280.webp" srcset="img/valle-800.webp 800w, img/valle-1280.webp 1280w, img/valle-1920.webp 1920w" sizes="(min-width: 1320px) 1240px, 94vw" width="3000" height="2250" alt="El valle desde la casa: prados, bosque y montes bajo el cielo azul" loading="lazy" decoding="async">
+    </figure>
+  </section>
+
+  <!-- ============ 5 · LA RUTA DESDE LA PUERTA (datos de Valle: data/ruta.json) ============ -->
+  <section class="seccion ruta" id="ruta" aria-labelledby="ruta-tit">
+    <div class="ancho ruta-rejilla">
+      <div class="ruta-texto">
+        <h2 class="titular" id="ruta-tit">La ruta pasa por la puerta</h2>
+        <p class="entradilla">El PR-AS 31, de las Foces de El Pino a las Foces de Ruayer, pasa a nueve metros de la casa. Desde aquí se baja por la garganta de Ruayer sin coger el coche.</p>
+        <div class="ruta-variantes" role="group" aria-label="Variante">
+          <button type="button" data-variante="corta" aria-pressed="true">Por las Foces de Ruayer</button>
+          <button type="button" data-variante="entera" aria-pressed="false">La ruta entera</button>
+        </div>
+        <dl class="ruta-datos" id="ruta-datos">
+          <div data-v="corta"><dt>Ida y vuelta</dt><dd>menos de 4 h</dd></div>
+          <div data-v="corta"><dt>Hasta La Paraya</dt><dd><span id="ruta-km-corta">3,1</span> km</dd></div>
+          <div data-v="entera" hidden><dt>Recorrido</dt><dd>17,9 km</dd></div>
+          <div data-v="entera" hidden><dt>Desnivel de subida</dt><dd>+935 m</dd></div>
+          <div data-v="entera" hidden><dt>Dificultad (ficha oficial)</dt><dd>muy difícil</dd></div>
+        </dl>
+        <p class="ruta-nota">Datos de la ficha oficial y del GPX de Turismo Asturias. Los horarios de cada tramo no se dan: dependen de cada uno.</p>
+      </div>
+      <figure class="ruta-mapa" id="ruta-mapa" aria-labelledby="ruta-mapa-pie">
+        <div class="ruta-lienzo" id="ruta-lienzo"></div>
+        <figcaption id="ruta-mapa-pie">El trazado del PR-AS 31 sobre las curvas de nivel del MDT05 (IGN) y su perfil. La casa, en fucsia.</figcaption>
+      </figure>
+    </div>
+    <div class="ancho ruta-fotos">
+      <img src="img/galeria/ruta-rio.webp" width="375" height="500" alt="El río entre rocas con musgo y árboles" loading="lazy" decoding="async">
+      <img src="img/galeria/ruta-puente.webp" width="375" height="500" alt="Un puente de tablas sobre el río, en el bosque" loading="lazy" decoding="async">
+      <img src="img/galeria/ruta-camino.webp" width="375" height="500" alt="Una pista de tierra entre árboles" loading="lazy" decoding="async">
+      <img src="img/galeria/ruta-regato.webp" width="375" height="500" alt="Un regato que baja entre piedras" loading="lazy" decoding="async">
+    </div>
+  </section>
+
+  <!-- ============ 6 · CON PERRO ============ -->
+  <section class="seccion perro con-perfil" id="perro" aria-labelledby="perro-tit">
+    <div class="ancho perro-rejilla">
+      <h2 class="titular" id="perro-tit">El perro también viene</h2>
+      <p class="perro-frase">La casa admite mascotas y tiene cesta y cuencos para el perro. Al salir por la puerta empiezan las pistas y el PR-AS 31.</p>
+      <ul class="perro-datos">
+        <li><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-pata"/></svg><b>Admite perro</b><span>Según su ficha de Booking</span></li>
+        <li><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-dog"/></svg><b>Cesta y cuencos</b><span>En la casa</span></li>
+        <li><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-senda"/></svg><b>Pistas desde la puerta</b><span>Y el PR-AS 31 a nueve metros</span></li>
+        <li><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-calendar-blank"/></svg><b>Suplemento</b><span class="por-confirmar">Por confirmar</span></li>
+      </ul>
+      <img class="perro-foto" src="img/galeria/ruta-pista.webp" width="323" height="500" alt="Una pista de tierra que sube entre prados y bosque" loading="lazy" decoding="async">
+      <img class="perro-foto perro-foto-2" src="img/galeria/ruta-bosque.webp" width="375" height="500" alt="Un sendero entre hayas y musgo" loading="lazy" decoding="async">
+    </div>
+  </section>
+
+  <!-- ============ 7 · ALREDEDOR (data/distancias.json, de Valle; si no está, lo medido en DATOS) ============ -->
+  <section class="seccion alrededor" id="alrededor" aria-labelledby="alrededor-tit">
+    <div class="ancho">
+      <h2 class="titular" id="alrededor-tit">En coche desde la casa</h2>
+      <p class="entradilla">Minutos por carretera, medidos con OSRM desde la puerta.</p>
+      <ol class="minutos" id="minutos" aria-label="Sitios por minutos en coche">
+        <li data-tipo="pueblo" style="--min: 18"><b>Cabañaquinta</b><span class="min">18 min</span><span class="km">10,9 km</span></li>
+        <li data-tipo="pueblo" style="--min: 27"><b>Felechosa</b><span class="min">27 min</span><span class="km">19,6 km</span></li>
+        <li data-tipo="esqui" style="--min: 36"><b>Fuentes de Invierno</b><span class="min">36 min</span><span class="km">26,2 km</span></li>
+        <li data-tipo="esqui" style="--min: 38"><b>San Isidro</b><span class="min">38 min</span><span class="km">30,9 km</span></li>
+        <li data-tipo="ciudad" style="--min: 60"><b>Oviedo</b><span class="min">60 min</span><span class="km">57 km</span></li>
+        <li data-tipo="ciudad" style="--min: 70"><b>Gijón</b><span class="min">70 min</span><span class="km">76,5 km</span></li>
+      </ol>
+      <p class="minutos-nota" id="minutos-nota">Aeropuerto de Asturias: unos 103 km (Booking).</p>
+      <div class="alrededor-fotos">
+        <img src="img/galeria/alrededor-nieve.webp" width="500" height="281" alt="El valle nevado, con un tejado cubierto de nieve delante" loading="lazy" decoding="async">
+        <img src="img/galeria/alrededor-capilla.webp" width="375" height="500" alt="Una capilla de piedra con espadaña, entre árboles" loading="lazy" decoding="async">
+        <img src="img/galeria/alrededor-corderos.webp" width="500" height="307" alt="Tres corderos en un prado" loading="lazy" decoding="async">
+        <img src="img/galeria/alrededor-vacas.webp" width="500" height="375" alt="Vacas pastando en un prado junto al bosque" loading="lazy" decoding="async">
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 8 · OPINIONES (pocas: nota sin recuento) ============ -->
+  <section class="seccion opiniones con-perfil" id="opiniones" aria-labelledby="opiniones-tit">
+    <div class="ancho opiniones-rejilla">
+      <h2 class="titular" id="opiniones-tit">La nota de quien ya ha estado</h2>
+      <div class="nota">
+        <p class="nota-cifra"><span data-dato="notas.google">5,0</span><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-star"/></svg></p>
+        <p class="nota-donde">En Google</p>
+        <a class="boton linea" href="https://www.google.com/maps/search/?api=1&amp;query=Casa%20Nayala%20Ruayer%20Aller" data-dato-href="google" target="_blank" rel="noopener">Ver en Google<svg class="ico" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right"/></svg></a>
+      </div>
+      <div class="nota">
+        <p class="nota-cifra"><span data-dato="notas.booking">9,5</span></p>
+        <p class="nota-donde">En Booking, «<span data-dato="notas.bookingTexto">Excepcional</span>»</p>
+        <a class="boton linea" href="https://www.booking.com/hotel/es/casa-nayala.es.html" data-dato-href="booking" target="_blank" rel="noopener">Ver en Booking<svg class="ico" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right"/></svg></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 9 · RESERVAR (simulador: días y precios de ejemplo) ============ -->
+  <section class="seccion reservar" id="reservar" aria-labelledby="reservar-tit">
+    <div class="ancho">
+      <h2 class="titular" id="reservar-tit">Elige fechas</h2>
+    </div>
+    <div class="ancho motor" id="motor">
+      <p class="sello-demo" role="note"><b>Simulación:</b> días y precios de ejemplo. No se envía ni se guarda nada.</p>
+      <div class="motor-cal" id="motor-cal"></div>
+      <div class="motor-lado">
+        <div class="motor-personas">
+          <div><label for="motor-adultos">Adultos</label><select id="motor-adultos"></select></div>
+          <div><label for="motor-ninos">Niños</label><select id="motor-ninos"></select></div>
+        </div>
+        <label class="motor-perro"><input type="checkbox" id="motor-perro"> <span>Viajo con perro</span></label>
+        <p class="motor-aviso" id="motor-aviso-perro" hidden>La casa admite perro. El suplemento está por confirmar: aquí no se suma.</p>
+        <div class="motor-resumen" id="motor-resumen" aria-live="polite"><p>Elige el día de llegada.</p></div>
+        <a class="boton motor-booking" id="motor-booking" href="https://www.booking.com/hotel/es/casa-nayala.es.html" target="_blank" rel="noopener">Reservar en Booking<svg class="ico" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right"/></svg></a>
+        <a class="motor-tel" href="tel:+34686751379" data-dato-href="telefonoEnlace" data-prefijo="tel:"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-phone"/></svg>O llama al <span data-dato="telefono">686 75 13 79</span></a>
+        <p class="motor-supuestos" id="motor-supuestos">Supuestos de la simulación: <span class="precio-ejemplo">140 €</span> la noche, mínimo de dos noches y hasta ocho personas. No son sus precios ni sus plazas, que están por confirmar. En Booking salen sus precios y su disponibilidad de verdad.</p>
+      </div>
+      <noscript><p>Para reservar: su ficha de Booking o el 686 75 13 79.</p></noscript>
+    </div>
+  </section>
+
+  <!-- ============ 10 · CONDICIONES Y CONTACTO ============ -->
+  <section class="seccion contacto con-perfil" id="contacto" aria-labelledby="contacto-tit">
+    <div class="ancho contacto-rejilla">
+      <div>
+        <h2 class="titular" id="contacto-tit">Antes de llegar</h2>
+        <dl class="condiciones">
+          <div><dt>Entrada</dt><dd class="por-confirmar" data-dato="entrada">Por confirmar</dd></div>
+          <div><dt>Salida</dt><dd class="por-confirmar" data-dato="salida">Por confirmar</dd></div>
+          <div><dt>Cancelación</dt><dd class="por-confirmar" data-dato="cancelacion">Por confirmar</dd></div>
+          <div><dt>Perro</dt><dd>Sí, con cesta y cuencos. Suplemento <span class="por-confirmar">por confirmar</span></dd></div>
+          <div><dt>Registro de vivienda vacacional</dt><dd><span data-dato="registro">VV-3819-AS</span> <span class="por-confirmar">(leído en la placa de la fachada, por confirmar)</span></dd></div>
+        </dl>
+      </div>
+      <div class="contacto-datos">
+        <a class="contacto-tel" href="tel:+34686751379" data-dato-href="telefonoEnlace" data-prefijo="tel:"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-phone"/></svg><span data-dato="telefono">686 75 13 79</span></a>
+        <p class="contacto-dir"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-map-pin"/></svg><span data-dato="direccion">Pl. Juan Bautista Solis, 22 · 33681 Ruayer (Aller, Asturias)</span></p>
+        <div class="mapa" id="mapa">
+          <p>El mapa es de Google y puede poner sus cookies. Se carga solo si lo pides.</p>
+          <button class="boton linea" type="button" id="mapa-boton"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-map-pin"/></svg>Ver el mapa</button>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ============ PIE: lo que abrió la portada, cerrado ============ -->
+<footer class="pie" id="pie">
+<!-- PIE A -->
+  <div class="pie-objeto pie-a" aria-hidden="true"><!-- solo-portada-a -->
+    <div class="pie-ventana">
+      <div class="pie-lamina">
+        <img src="img/valle-800.webp" srcset="img/valle-800.webp 800w, img/valle-1280.webp 1280w" sizes="(min-width: 960px) 30vw, 70vw" width="3000" height="2250" alt="" loading="lazy" decoding="async">
+        <svg viewBox="0 0 3000 2250" preserveAspectRatio="none" focusable="false"><text x="1500" y="826" text-anchor="middle" font-size="780">NAYALA</text></svg>
+        <img class="pie-tierra" src="img/valle-800.webp" srcset="img/valle-800.webp 800w, img/valle-1280.webp 1280w" sizes="(min-width: 960px) 30vw, 70vw" width="3000" height="2250" alt="" loading="lazy" decoding="async">
+      </div>
+      <svg class="pie-marco" viewBox="0 0 100 100" preserveAspectRatio="none" focusable="false">
+        <path class="pm-hoja" fill-rule="evenodd" d="M0 0H50V100H0Z M9 7H45V93H9Z"/>
+        <path class="pm-hoja" fill-rule="evenodd" d="M50 0H100V100H50Z M55 7H91V93H55Z"/>
+        <rect class="pm-vidrio" x="9" y="7" width="36" height="86"/>
+        <rect class="pm-vidrio" x="55" y="7" width="36" height="86"/>
+        <rect class="pm-manilla" x="47.6" y="46" width="4.8" height="10" rx="1"/>
+      </svg>
+    </div>
+  </div>
+<!-- /PIE A -->
+<!-- PIE B -->
+  <div class="pie-objeto pie-b" aria-hidden="true"><!-- solo-portada-b -->
+    <svg class="pie-perfil" viewBox="0 0 1000 300" preserveAspectRatio="none" focusable="false"></svg>
+    <p class="pie-perfil-fin">Casa Nayala <span>840 m</span></p>
+  </div>
+<!-- /PIE B -->
+  <div class="ancho pie-rejilla">
+    <div class="pie-marca">
+      <p class="pie-nombre">Casa Nayala</p>
+      <p><span data-dato="direccion">Pl. Juan Bautista Solis, 22 · 33681 Ruayer (Aller, Asturias)</span></p>
+      <p><a href="tel:+34686751379" data-dato-href="telefonoEnlace" data-prefijo="tel:" data-dato="telefono">686 75 13 79</a></p>
+      <a class="boton" href="#reservar">Ver fechas</a>
+    </div>
+    <div class="pie-notas">
+      <nav class="pie-legal" aria-label="Avisos legales">
+        <a href="aviso-legal.html">Aviso legal</a>
+        <a href="privacidad.html">Privacidad</a>
+        <a href="cookies.html">Cookies</a>
+        <a href="accesibilidad.html">Accesibilidad</a>
+      </nav>
+      <p class="pie-nota">Fotos: de la ficha de Casa Nayala en Booking. Relieve y ortofoto: MDT05 y PNOA del IGN (CC BY 4.0). Ruta: GPX oficial del PR-AS 31 de Turismo Asturias. Mapa y distancias: OpenStreetMap (ODbL) y OSRM. Letras: Smooch Sans y Gantari (SIL OFL). Iconos: Phosphor (MIT).</p>
+      <p class="pie-nota">Propuesta de web para Casa Nayala, hecha con los datos públicos de su ficha. Lo que falta está marcado «por confirmar».</p>
+    </div>
+  </div>
+</footer>
+
+<!-- visor de fotos: abre por NOMBRE (window.NAYALA.abrirFoto) -->
+<dialog class="visor" id="visor" aria-label="Fotos de la casa">
+  <figure class="visor-figura">
+    <img id="visor-img" alt="" width="500" height="375">
+    <figcaption id="visor-pie"></figcaption>
+  </figure>
+  <p class="visor-cuenta" id="visor-cuenta" aria-live="polite"></p>
+  <button class="visor-boton visor-ant" id="visor-ant" type="button" aria-label="Foto anterior"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-caret-left"/></svg></button>
+  <button class="visor-boton visor-sig" id="visor-sig" type="button" aria-label="Foto siguiente"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-caret-right"/></svg></button>
+  <button class="visor-boton visor-cerrar" id="visor-cerrar" type="button" aria-label="Cerrar"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-x"/></svg></button>
+</dialog>
+
+<!-- aviso de cookies -->
+<div class="cookies" id="cookies" role="region" aria-label="Aviso de cookies" hidden>
+  <p>Esta web no usa cookies. Guarda en tu navegador que has visto este aviso y, si pulsas «Ver el mapa», Google Maps puede poner las suyas. <a href="cookies.html">Más información</a>.</p>
+  <button class="boton" id="cookies-ok" type="button">Entendido</button>
+</div>
+
+<!-- MANDO DE MAQUETA: no viaja al sitio del cliente (ver README, «Quitar los mandos») -->
+<div class="mando" id="mando" role="group" aria-label="Probar la web" hidden>
+  <!-- MANDO DE PORTADA -->
+  <p class="mando-tit">Portada</p>
+  <div class="mando-fila">
+    <button type="button" data-portada="a" aria-pressed="true">La ventana</button>
+    <button type="button" data-portada="b" aria-pressed="false">Las Foces</button>
+  </div>
+  <!-- /MANDO DE PORTADA -->
+  <p class="mando-tit">Versión</p>
+  <div class="mando-fila">
+    <button type="button" data-densidad="horizonte" aria-pressed="true">Horizonte</button>
+    <button type="button" data-densidad="sobria" aria-pressed="false">Sobria</button>
+  </div>
+</div>
+<!-- /MANDO DE MAQUETA -->
+
+<!-- ICONOS: Phosphor Icons (MIT), los mismos que otras webs de la carpeta -->
+<svg class="sprite" width="0" height="0" aria-hidden="true" focusable="false">
+<symbol id="i-chimenea" viewBox="0 0 256 256"><path d="M181.92,153A55.58,55.58,0,0,1,137,197.92a7,7,0,0,1-1,.08,6,6,0,0,1-1-11.92c17.38-2.92,32.13-17.68,35.08-35.08a6,6,0,1,1,11.84,2ZM214,144a86,86,0,0,1-172,0c0-27.47,10.85-55.61,32.25-83.64a6,6,0,0,1,9-.67l26.34,25.56,23.09-63.31a6,6,0,0,1,9.47-2.56C163.72,37.33,214,85.4,214,144Zm-12,0c0-48.4-38.65-89.84-61.07-109.8L117.64,98.06a6,6,0,0,1-9.82,2.25l-28-27.22C62.67,97.13,54,121,54,144a74,74,0,0,0,148,0Z"/></symbol>
+<symbol id="i-cooking-pot" viewBox="0 0 256 256"><path d="M90,48V16a6,6,0,0,1,12,0V48a6,6,0,0,1-12,0Zm38,6a6,6,0,0,0,6-6V16a6,6,0,0,0-12,0V48A6,6,0,0,0,128,54Zm32,0a6,6,0,0,0,6-6V16a6,6,0,0,0-12,0V48A6,6,0,0,0,160,54Zm91.6,46.8L222,123v61a30,30,0,0,1-30,30H64a30,30,0,0,1-30-30V123L4.4,100.8a6,6,0,0,1,7.2-9.6L34,108V80a6,6,0,0,1,6-6H216a6,6,0,0,1,6,6v28l22.4-16.8a6,6,0,0,1,7.2,9.6ZM210,86H46v98a18,18,0,0,0,18,18H192a18,18,0,0,0,18-18Z"/></symbol>
+<symbol id="i-washing-machine" viewBox="0 0 256 256"><path d="M208,34H48A14,14,0,0,0,34,48V208a14,14,0,0,0,14,14H208a14,14,0,0,0,14-14V48A14,14,0,0,0,208,34Zm2,174a2,2,0,0,1-2,2H48a2,2,0,0,1-2-2V48a2,2,0,0,1,2-2H208a2,2,0,0,1,2,2ZM128,66a62,62,0,1,0,62,62A62.07,62.07,0,0,0,128,66Zm0,112a50,50,0,1,1,50-50A50.06,50.06,0,0,1,128,178ZM198,68a10,10,0,1,1-10-10A10,10,0,0,1,198,68Zm-73.76,48.24-16,16a6,6,0,0,1-8.48-8.48l16-16a6,6,0,0,1,8.48,8.48Zm32-.48a6,6,0,0,1,0,8.48l-32,32a6,6,0,0,1-8.48-8.48l32-32A6,6,0,0,1,156.24,115.76Z"/></symbol>
+<symbol id="i-wifi-high" viewBox="0 0 256 256"><path d="M138,204a10,10,0,1,1-10-10A10,10,0,0,1,138,204ZM235.81,88.55a170,170,0,0,0-215.62,0,6,6,0,1,0,7.62,9.27,158,158,0,0,1,200.38,0,6,6,0,1,0,7.62-9.27Zm-32.08,35.79a122,122,0,0,0-151.46,0,6,6,0,0,0,7.46,9.41,110,110,0,0,1,136.54,0A6,6,0,0,0,200,135a6,6,0,0,0,3.73-10.7Zm-32.2,35.81a74,74,0,0,0-87.06,0,6,6,0,0,0,7.06,9.7,62,62,0,0,1,72.94,0,6,6,0,0,0,8.38-1.32A6,6,0,0,0,171.53,160.15Z"/></symbol>
+<symbol id="i-mirador" viewBox="0 0 256 256"><path d="M198,80v32a6,6,0,0,1-12,0V86H160a6,6,0,0,1,0-12h32A6,6,0,0,1,198,80ZM96,170H70V144a6,6,0,0,0-12,0v32a6,6,0,0,0,6,6H96a6,6,0,0,0,0-12ZM230,56V200a14,14,0,0,1-14,14H40a14,14,0,0,1-14-14V56A14,14,0,0,1,40,42H216A14,14,0,0,1,230,56Zm-12,0a2,2,0,0,0-2-2H40a2,2,0,0,0-2,2V200a2,2,0,0,0,2,2H216a2,2,0,0,0,2-2Z"/></symbol>
+<symbol id="i-patio" viewBox="0 0 256 256"><path d="M245.63,48A6,6,0,0,0,240,42.37c-51-3-91.88,12.42-109.35,41.26-11.63,19.21-11.38,42.68.53,65a69.42,69.42,0,0,0-15.48,30.59L95.9,159.41c8.15-16.1,8.1-32.95-.32-46.85C82.77,91.41,53,80.07,15.9,82.27a6,6,0,0,0-5.63,5.64C8.09,125,19.41,154.77,40.56,167.58A43.75,43.75,0,0,0,63.44,174a53.17,53.17,0,0,0,24-6L114,194.48V224a6,6,0,0,0,12,0V194.51A57.55,57.55,0,0,1,139.76,157c11.21,5.93,22.72,8.91,33.82,8.91a58.9,58.9,0,0,0,30.79-8.57C233.21,139.89,248.63,99,245.63,48ZM46.78,157.31C30.47,147.44,21.39,124,22,94c30-.65,53.41,8.44,63.28,24.75,5.68,9.37,6.16,20.38,1.54,31.59L60.24,123.75a6,6,0,0,0-8.49,8.49l26.62,26.61C67.16,163.47,56.15,163,46.78,157.31Zm151.38-10.22c-14.74,8.92-32.14,9.18-49.67.9l55.76-55.75a6,6,0,0,0-8.49-8.49L140,139.51c-8.28-17.53-8-34.93.9-49.66,14.52-24,49.06-37.18,93-35.75C235.33,98,222.14,132.56,198.16,147.09Z"/></symbol>
+<symbol id="i-barbacoa" viewBox="0 0 256 256"><path d="M142.1,19.38a6,6,0,0,0-9.47,2.56L109.54,85.25,83.2,59.69a6,6,0,0,0-9,.67C52.85,88.39,42,116.53,42,144a86,86,0,0,0,172,0C214,85.4,163.72,37.33,142.1,19.38ZM128,218a74.09,74.09,0,0,1-74-74c0-23,8.67-46.87,25.77-70.91l28.05,27.22a6,6,0,0,0,9.82-2.25L140.93,34.2C163.35,54.16,202,95.6,202,144A74.09,74.09,0,0,1,128,218Z"/></symbol>
+<symbol id="i-car" viewBox="0 0 256 256"><path d="M240,106H227.9L199.59,42.31A14,14,0,0,0,186.8,34H69.2a14,14,0,0,0-12.79,8.31L28.1,106H16a6,6,0,0,0,0,12H26v82a14,14,0,0,0,14,14H64a14,14,0,0,0,14-14V182H178v18a14,14,0,0,0,14,14h24a14,14,0,0,0,14-14V118h10a6,6,0,0,0,0-12ZM67.37,47.19A2,2,0,0,1,69.2,46H186.8a2,2,0,0,1,1.83,1.19L214.77,106H41.23ZM66,200a2,2,0,0,1-2,2H40a2,2,0,0,1-2-2V182H66Zm150,2H192a2,2,0,0,1-2-2V182h28v18A2,2,0,0,1,216,202Zm2-32H38V118H218ZM58,144a6,6,0,0,1,6-6H80a6,6,0,0,1,0,12H64A6,6,0,0,1,58,144Zm112,0a6,6,0,0,1,6-6h16a6,6,0,0,1,0,12H176A6,6,0,0,1,170,144Z"/></symbol>
+<symbol id="i-montana" viewBox="0 0 256 256"><path d="M164,78a26,26,0,1,0-26-26A26,26,0,0,0,164,78Zm0-40a14,14,0,1,1-14,14A14,14,0,0,1,164,38Zm89.16,158.94L198.6,104.86a13.9,13.9,0,0,0-12-6.86h0a13.88,13.88,0,0,0-12,6.86l-27.88,47.05-46.56-79a14,14,0,0,0-24.13,0L2.83,197A6,6,0,0,0,8,206H248a6,6,0,0,0,5.16-9.06ZM86.27,79a2,2,0,0,1,3.46,0l25.34,43H60.93ZM18.5,194l35.36-60h68.29l19.3,32.77,0,0,16,27.2Zm152.93,0-17.85-30.29L184.83,111a2,2,0,0,1,1.72-1,1.93,1.93,0,0,1,1.72,1l49.2,83Z"/></symbol>
+<symbol id="i-dog" viewBox="0 0 256 256"><path d="M102,140a10,10,0,1,1-10-10A10,10,0,0,1,102,140Zm62-10a10,10,0,1,0,10,10A10,10,0,0,0,164,130Zm65.77,10.72a14.24,14.24,0,0,1-5.89,1.29,13.72,13.72,0,0,1-9.88-4.23V184a38,38,0,0,1-38,38H80a38,38,0,0,1-38-38V137.78A13.76,13.76,0,0,1,32.11,142a14.23,14.23,0,0,1-5.88-1.29,13.82,13.82,0,0,1-8-15.34l16.42-88a14,14,0,0,1,17.16-11l.24.07L104.86,42h46.28l52.79-15.51.24-.07a14,14,0,0,1,17.16,11l16.42,88A13.81,13.81,0,0,1,229.77,140.72ZM93.88,51.27,48.84,38a1.9,1.9,0,0,0-1.49.27,2,2,0,0,0-.88,1.32l-16.42,88a2,2,0,0,0,3.54,1.61ZM202,184V122.43L149.06,54H106.94L54,122.43V184a26,26,0,0,0,26,26h42V194.48l-14.24-14.24a6,6,0,0,1,8.48-8.48L128,183.51l11.76-11.75a6,6,0,0,1,8.48,8.48L134,194.48V210h42A26,26,0,0,0,202,184ZM226,127.6l-16.42-88a2,2,0,0,0-.88-1.31,2.07,2.07,0,0,0-1.49-.27l-45,13.23,60.32,78A2,2,0,0,0,226,127.6Z"/></symbol>
+<symbol id="i-pata" viewBox="0 0 256 256"><path d="M212,82a26,26,0,1,0,26,26A26,26,0,0,0,212,82Zm0,40a14,14,0,1,1,14-14A14,14,0,0,1,212,122ZM70,108a26,26,0,1,0-26,26A26,26,0,0,0,70,108ZM44,122a14,14,0,1,1,14-14A14,14,0,0,1,44,122ZM92,86A26,26,0,1,0,66,60,26,26,0,0,0,92,86Zm0-40A14,14,0,1,1,78,60,14,14,0,0,1,92,46Zm72,40a26,26,0,1,0-26-26A26,26,0,0,0,164,86Zm0-40a14,14,0,1,1-14,14A14,14,0,0,1,164,46Zm22.15,104.61a37.32,37.32,0,0,1-17.82-22.33,42,42,0,0,0-80.66,0A37.26,37.26,0,0,1,69.9,150.58,38,38,0,0,0,88,222a37.58,37.58,0,0,0,14.76-3,66.14,66.14,0,0,1,50.41,0A37.66,37.66,0,0,0,168,222a38,38,0,0,0,18.15-71.39ZM168,210a25.93,25.93,0,0,1-10.21-2.08,78.15,78.15,0,0,0-59.65,0A26,26,0,0,1,75.68,161.1a49.28,49.28,0,0,0,23.51-29.48,30,30,0,0,1,57.62,0,49.27,49.27,0,0,0,23.57,29.5A26,26,0,0,1,168,210Z"/></symbol>
+<symbol id="i-phone" viewBox="0 0 256 256"><path d="M221.59,160.3l-47.24-21.17a14,14,0,0,0-13.28,1.22,4.81,4.81,0,0,0-.56.42l-24.69,21a1.88,1.88,0,0,1-1.68.06c-15.87-7.66-32.31-24-40-39.65a1.91,1.91,0,0,1,0-1.68l21.07-25a6.13,6.13,0,0,0,.42-.58,14,14,0,0,0,1.12-13.27L95.73,34.49a14,14,0,0,0-14.56-8.38A54.24,54.24,0,0,0,34,80c0,78.3,63.7,142,142,142a54.25,54.25,0,0,0,53.89-47.17A14,14,0,0,0,221.59,160.3ZM176,210C104.32,210,46,151.68,46,80A42.23,42.23,0,0,1,82.67,38h.23a2,2,0,0,1,1.84,1.31l21.1,47.11a2,2,0,0,1,0,1.67L84.73,113.15a4.73,4.73,0,0,0-.43.57,14,14,0,0,0-.91,13.73c8.87,18.16,27.17,36.32,45.53,45.19a14,14,0,0,0,13.77-1c.19-.13.38-.27.56-.42l24.68-21a1.92,1.92,0,0,1,1.6-.1l47.25,21.17a2,2,0,0,1,1.21,2A42.24,42.24,0,0,1,176,210Z"/></symbol>
+<symbol id="i-map-pin" viewBox="0 0 256 256"><path d="M128,66a38,38,0,1,0,38,38A38,38,0,0,0,128,66Zm0,64a26,26,0,1,1,26-26A26,26,0,0,1,128,130Zm0-112a86.1,86.1,0,0,0-86,86c0,30.91,14.34,63.74,41.47,94.94a252.32,252.32,0,0,0,41.09,38,6,6,0,0,0,6.88,0,252.32,252.32,0,0,0,41.09-38c27.13-31.2,41.47-64,41.47-94.94A86.1,86.1,0,0,0,128,18Zm0,206.51C113,212.93,54,163.62,54,104a74,74,0,0,1,148,0C202,163.62,143,212.93,128,224.51Z"/></symbol>
+<symbol id="i-x" viewBox="0 0 256 256"><path d="M204.24,195.76a6,6,0,1,1-8.48,8.48L128,136.49,60.24,204.24a6,6,0,0,1-8.48-8.48L119.51,128,51.76,60.24a6,6,0,0,1,8.48-8.48L128,119.51l67.76-67.75a6,6,0,0,1,8.48,8.48L136.49,128Z"/></symbol>
+<symbol id="i-caret-left" viewBox="0 0 256 256"><path d="M164.24,203.76a6,6,0,1,1-8.48,8.48l-80-80a6,6,0,0,1,0-8.48l80-80a6,6,0,0,1,8.48,8.48L88.49,128Z"/></symbol>
+<symbol id="i-caret-right" viewBox="0 0 256 256"><path d="M180.24,132.24l-80,80a6,6,0,0,1-8.48-8.48L167.51,128,91.76,52.24a6,6,0,0,1,8.48-8.48l80,80A6,6,0,0,1,180.24,132.24Z"/></symbol>
+<symbol id="i-arrow-up-right" viewBox="0 0 256 256"><path d="M198,64V168a6,6,0,0,1-12,0V78.48L68.24,196.24a6,6,0,0,1-8.48-8.48L177.52,70H88a6,6,0,0,1,0-12H192A6,6,0,0,1,198,64Z"/></symbol>
+<symbol id="i-list" viewBox="0 0 256 256"><path d="M222,128a6,6,0,0,1-6,6H40a6,6,0,0,1,0-12H216A6,6,0,0,1,222,128ZM40,70H216a6,6,0,0,0,0-12H40a6,6,0,0,0,0,12ZM216,186H40a6,6,0,0,0,0,12H216a6,6,0,0,0,0-12Z"/></symbol>
+<symbol id="i-calendar-blank" viewBox="0 0 256 256"><path d="M208,34H182V24a6,6,0,0,0-12,0V34H86V24a6,6,0,0,0-12,0V34H48A14,14,0,0,0,34,48V208a14,14,0,0,0,14,14H208a14,14,0,0,0,14-14V48A14,14,0,0,0,208,34ZM48,46H74V56a6,6,0,0,0,12,0V46h84V56a6,6,0,0,0,12,0V46h26a2,2,0,0,1,2,2V82H46V48A2,2,0,0,1,48,46ZM208,210H48a2,2,0,0,1-2-2V94H210V208A2,2,0,0,1,208,210Z"/></symbol>
+<symbol id="i-bed" viewBox="0 0 256 256"><path d="M216,74H30V48a6,6,0,0,0-12,0V208a6,6,0,0,0,12,0V174H242v34a6,6,0,0,0,12,0V112A38,38,0,0,0,216,74ZM30,86h76v76H30Zm88,76V86h98a26,26,0,0,1,26,26v50Z"/></symbol>
+<symbol id="i-shower" viewBox="0 0 256 256"><path d="M62,236a10,10,0,1,1-10-10A10,10,0,0,1,62,236Zm22-42a10,10,0,1,0,10,10A10,10,0,0,0,84,194Zm-64,0a10,10,0,1,0,10,10A10,10,0,0,0,20,194Zm32-32a10,10,0,1,0,10,10A10,10,0,0,0,52,162ZM254,40a6,6,0,0,1-6,6H218.49l-28.9,28.89L167.83,202.32a14,14,0,0,1-23.71,7.57l-98-98a14,14,0,0,1,7.6-23.71l127.4-21.76,30.65-30.65A6,6,0,0,1,216,34h32A6,6,0,0,1,254,40ZM176.66,79.34,55.7,100a2,2,0,0,0-1.11,3.39l98,98a2,2,0,0,0,3.39-1.09Z"/></symbol>
+<symbol id="i-star" viewBox="0 0 256 256"><path d="M237.28,97.87A14.18,14.18,0,0,0,224.76,88l-60.25-4.87-23.22-56.2a14.37,14.37,0,0,0-26.58,0L91.49,83.11,31.24,88a14.18,14.18,0,0,0-12.52,9.89A14.43,14.43,0,0,0,23,113.32L69,152.93l-14,59.25a14.4,14.4,0,0,0,5.59,15,14.1,14.1,0,0,0,15.91.6L128,196.12l51.58,31.71a14.1,14.1,0,0,0,15.91-.6,14.4,14.4,0,0,0,5.59-15l-14-59.25L233,113.32A14.43,14.43,0,0,0,237.28,97.87Zm-12.14,6.37-48.69,42a6,6,0,0,0-1.92,5.92l14.88,62.79a2.35,2.35,0,0,1-.95,2.57,2.24,2.24,0,0,1-2.6.1L131.14,184a6,6,0,0,0-6.28,0L70.14,217.61a2.24,2.24,0,0,1-2.6-.1,2.35,2.35,0,0,1-1-2.57l14.88-62.79a6,6,0,0,0-1.92-5.92l-48.69-42a2.37,2.37,0,0,1-.73-2.65,2.28,2.28,0,0,1,2.07-1.65l63.92-5.16a6,6,0,0,0,5.06-3.69l24.63-59.6a2.35,2.35,0,0,1,4.38,0l24.63,59.6a6,6,0,0,0,5.06,3.69l63.92,5.16a2.28,2.28,0,0,1,2.07,1.65A2.37,2.37,0,0,1,225.14,104.24Z"/></symbol>
+<symbol id="i-senda" viewBox="0 0 256 256"><path d="M152,78a30,30,0,1,0-30-30A30,30,0,0,0,152,78Zm0-48a18,18,0,1,1-18,18A18,18,0,0,1,152,30Zm46,114v88a6,6,0,0,1-12,0V149.81c-26.23-1.73-34.76-14.89-42.35-26.59-3.43-5.3-6.68-10.31-11.5-14.52L117,143.61l38.52,27.51A6,6,0,0,1,158,176v56a6,6,0,0,1-12,0V179.09l-33.92-24.23L77.5,234.39a6,6,0,0,1-11-4.78L124,97.29a6,6,0,0,1,8.25-2.94,38.89,38.89,0,0,1,7.65,5.21c6.15,5.34,10,11.33,13.79,17.13C161.44,128.59,167.54,138,192,138A6,6,0,0,1,198,144ZM72,150a6,6,0,0,0,5.52-3.64l24-56a6,6,0,0,0-3.16-7.88l-28-12a6,6,0,0,0-7.87,3.16l-24,56a6,6,0,0,0,3.15,7.87l28,12A6,6,0,0,0,72,150ZM51.88,128.85l19.27-45,17,7.27-19.27,45Z"/></symbol>
+<symbol id="i-subida" viewBox="0 0 256 256"><path d="M238,56v64a6,6,0,0,1-12,0V70.48l-85.76,85.76a6,6,0,0,1-8.48,0L96,120.49,28.24,188.24a6,6,0,0,1-8.48-8.48l72-72a6,6,0,0,1,8.48,0L136,143.51,217.52,62H168a6,6,0,0,1,0-12h64A6,6,0,0,1,238,56Z"/></symbol>
+<symbol id="i-reloj" viewBox="0 0 256 256"><path d="M128,26A102,102,0,1,0,230,128,102.12,102.12,0,0,0,128,26Zm0,192a90,90,0,1,1,90-90A90.1,90.1,0,0,1,128,218Zm62-90a6,6,0,0,1-6,6H128a6,6,0,0,1-6-6V72a6,6,0,0,1,12,0v50h50A6,6,0,0,1,190,128Z"/></symbol>
+<symbol id="i-mantas" viewBox="0 0 256 256"><path d="M13,109.21l112,64a6,6,0,0,0,6,0l112-64a6,6,0,0,0,0-10.42l-112-64a6,6,0,0,0-6,0l-112,64a6,6,0,0,0,0,10.42Zm115-62.3L227.91,104,128,161.09,28.09,104ZM245.21,141a6,6,0,0,1-2.23,8.19l-112,64a6,6,0,0,1-6,0l-112-64a6,6,0,0,1,6-10.42l109,62.3,109-62.3A6,6,0,0,1,245.21,141Z"/></symbol>
+<symbol id="i-television" viewBox="0 0 256 256"><path d="M216,66H142.48l37.76-37.76a6,6,0,0,0-8.48-8.48L128,63.51,84.24,19.76a6,6,0,1,0-8.48,8.48L113.52,66H40A14,14,0,0,0,26,80V200a14,14,0,0,0,14,14H216a14,14,0,0,0,14-14V80A14,14,0,0,0,216,66ZM38,200V80a2,2,0,0,1,2-2H146V202H40A2,2,0,0,1,38,200Zm180,0a2,2,0,0,1-2,2H158V78h58a2,2,0,0,1,2,2Zm-20-84a10,10,0,1,1-10-10A10,10,0,0,1,198,116Zm0,48a10,10,0,1,1-10-10A10,10,0,0,1,198,164Z"/></symbol>
+<symbol id="i-brujula" viewBox="0 0 256 256"><path d="M128,26A102,102,0,1,0,230,128,102.12,102.12,0,0,0,128,26Zm0,192a90,90,0,1,1,90-90A90.1,90.1,0,0,1,128,218ZM173.32,74.63l-64,32a6,6,0,0,0-2.69,2.69l-32,64A6,6,0,0,0,80,182a6.06,6.06,0,0,0,2.68-.63l64-32a6,6,0,0,0,2.69-2.69l32-64a6,6,0,0,0-8.05-8.05Zm-33.79,64.9L93.42,162.58l23-46.11,46.11-23Z"/></symbol>
+<symbol id="i-avion" viewBox="0 0 256 256"><path d="M183,113.65l30.1-28.32.13-.13A30,30,0,0,0,170.8,42.77l-.13.13L142.35,73,58.05,42.35a6,6,0,0,0-6.29,1.39l-24,24A6,6,0,0,0,28.67,77l65.92,43.94L77.52,138H56a6,6,0,0,0-4.24,1.76l-24,24a6,6,0,0,0,2,9.82l37.62,15,15,37.56,0,.12a6,6,0,0,0,7.81,3.27,5.94,5.94,0,0,0,2.07-1.41l23.91-23.91A6,6,0,0,0,118,200V178.48l17.07-17.07L179,227.33a6,6,0,0,0,9.23.91l24-24a6,6,0,0,0,1.39-6.29Zm1.94,100.93L141,148.66a6,6,0,0,0-4.4-2.64l-.59,0a6,6,0,0,0-4.24,1.76l-24,24A6,6,0,0,0,106,176v21.52L90.2,213.32,77.57,181.77a6,6,0,0,0-3.34-3.35L42.68,165.8,58.49,150H80a6,6,0,0,0,4.25-1.76l24-24a6,6,0,0,0-.92-9.23L41.42,71.06,57.54,54.93,142,85.63a6,6,0,0,0,6.42-1.53l31-32.9A18,18,0,0,1,204.8,76.66l-32.9,31a6,6,0,0,0-1.53,6.42l30.7,84.41Z"/></symbol>
+</svg>
+
+<script src="js/config.js"></script>
+<script type="module" src="js/main.js"></script>
+<script type="module" src="js/reserva.js"></script>
+<script type="module" src="js/valle/arranque.js"></script>
+<script type="module" src="js/dentro/arranque.js"></script>
+</body>
+</html>
