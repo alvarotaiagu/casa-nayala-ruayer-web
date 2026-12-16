@@ -1,5 +1,5 @@
 // Casa Nayala · prueba la receta de «Quitar los mandos» del README sobre COPIAS de la web (la web no se toca).
-// Uso: node scripts/probar-quitar.mjs                 (las cuatro recetas: A y B, con Horizonte y con Sobria)
+// Uso: node scripts/probar-quitar.mjs                 (las dos recetas: A y B)
 //      node scripts/probar-quitar.mjs a horizonte      (solo una)
 //      SIN_VERIFICAR=1 node scripts/probar-quitar.mjs  (solo la receta y las referencias, sin navegador)
 // En cada copia: quitar-portada → quitar-mando → no queda ninguna referencia → comprobar-codigo → verificar.mjs
@@ -12,7 +12,7 @@ import { fileURLToPath } from 'node:url';
 
 const RAIZ = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const recetas = process.argv[2] ? [[process.argv[2], process.argv[3] || 'horizonte']]
-  : [['a', 'horizonte'], ['b', 'horizonte'], ['a', 'sobria'], ['b', 'sobria']];
+  : [['a', 'horizonte'], ['b', 'horizonte']];
 const FUERA = new Set(['ref', '.git', 'node_modules']);
 let mal = 0;
 

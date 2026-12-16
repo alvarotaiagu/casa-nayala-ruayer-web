@@ -34,17 +34,15 @@ nombre y los titulares, Gantari para el texto. Botones en píldora, fotos con ca
 Menú: cabecera fija de una línea con las secciones y «Ver fechas»; en el móvil, el menú se abre a pantalla entera
 sobre pizarra con letras grandes. Sin cortina de entrada.
 
-## Las dos portadas y las dos versiones: el mando de la reunión
+## Las dos portadas: el mando de la reunión
 
-Sin nada en la URL sale la web limpia, con la portada A y la versión «Horizonte». Con **`?revision`** aparece abajo a
-la izquierda un mando: **Portada: La ventana · Las Foces** y **Versión: Horizonte · Sobria**. La elección vive en la URL
-(`?revision&portada=b&version=sobria`), nunca en el navegador; el `<head>` la resuelve antes de pintar.
+Sin nada en la URL sale la web limpia, con la portada A. Con **`?revision`** aparece abajo a la izquierda un mando:
+**Portada: La ventana · Las Foces**. La elección vive en la URL (`?revision&portada=b`), nunca en el navegador; el
+`<head>` la resuelve antes de pintar. (Hubo también una versión «Sobria» con su botón; se quitó el 2026-12-16.)
 
 - Solo se descarga la portada que se ve (su CSS y su JS; los cortes de la B, `data/foces.json`, solo con la B). Cada
   portada es `montar(seccion) → desmontar()` y cambiar no deja bucles, oyentes ni observadores vivos
   (`NAYALA.portadas.inventario()`; lo mira `verificar.mjs`).
-- **Sobria** quita el dibujo y deja el dato: sin siluetas entre secciones, servicios sin iconos y Alrededor en tabla
-  con los km. Avisa con `nayala:densidad`.
 - El mando no se ve mientras está el aviso de cookies ni con el menú abierto.
 - Con `?revision` sale también la nota «Fotos provisionales» en la galería.
 
@@ -54,15 +52,14 @@ Desde la carpeta de la web:
 
 ```
 node scripts/quitar-portada.mjs a        # o b: la portada que se QUEDA (se va la otra, su pie y su botón)
-node scripts/quitar-mando.mjs --version=horizonte   # o --version=sobria
+node scripts/quitar-mando.mjs
 node verificar.mjs
 ```
 
-La receta está comprobada por `scripts/probar-quitar.mjs`, que la corre sobre copias temporales (A y B, con las dos
-versiones), mira que no quede ninguna referencia al mando ni a la otra portada, pasa `comprobar-codigo` y
+La receta está comprobada por `scripts/probar-quitar.mjs`, que la corre sobre copias temporales (A y B), mira que no quede ninguna referencia al mando ni a la otra portada, pasa `comprobar-codigo` y
 `verificar.mjs` (puerto 9044, sin la medida de rendimiento). `SIN_VERIFICAR=1` se salta el navegador.
 
-Las marcas en el código: `MANDO DE MAQUETA`, `MANDO DE PORTADA`, `PORTADA A`, `PIE A`, `PIE B`, `VERSION SOBRIA`,
+Las marcas en el código: `MANDO DE MAQUETA`, `MANDO DE PORTADA`, `PORTADA A`, `PIE A`, `PIE B`,
 `solo-mando`, `solo-mando-portada`, `solo-portada-a`, `solo-portada-b`.
 
 ## Secciones

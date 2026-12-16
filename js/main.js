@@ -125,18 +125,9 @@ function ponerEnUrl(k, v) {
 }
 function marcarMando() {
   $$('#mando [data-portada]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.portada === raiz.dataset.portada)));
-  const sobria = raiz.classList.contains('sobria');
-  $$('#mando [data-densidad]').forEach(b => b.setAttribute('aria-pressed', String((b.dataset.densidad === 'sobria') === sobria)));
 }
 if (raiz.classList.contains('revision')) {
   $('#mando').hidden = false;
-  $$('#mando [data-densidad]').forEach(b => b.addEventListener('click', () => {
-    const sobria = b.dataset.densidad === 'sobria';
-    raiz.classList.toggle('sobria', sobria);
-    ponerEnUrl('version', sobria ? 'sobria' : null);
-    marcarMando();
-    dispatchEvent(new CustomEvent('nayala:densidad', { detail: { densidad: sobria ? 'sobria' : 'horizonte' } }));
-  }));
   marcarMando();
 }
 /* /MANDO DE MAQUETA */

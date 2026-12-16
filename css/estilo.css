@@ -557,23 +557,6 @@ input[type="checkbox"] { width: 1.5rem; height: 1.5rem; flex: none; accent-color
 .mando button[aria-pressed="true"] { background: var(--fucsia-clara); color: #1E1C22; }
 /* /MANDO DE MAQUETA */
 
-/* ---------- VERSION SOBRIA: el horizonte solo donde significa algo (portada y pie). Cambia dibujo por dato ---------- */
-.sobria .con-perfil::before, .sobria .pie::before { display: none; }
-.sobria .con-perfil, .sobria .pie { border-top: 1px solid var(--linea); }
-.sobria .grupo .ico { display: none; }
-.sobria .grupo li { grid-template-columns: 1fr; }
-.sobria .grupo-dentro { background: var(--fondo-2); color: var(--texto); --texto-suave: var(--tinta-suave); --acento-texto: var(--fucsia-texto); }
-/* Alrededor, en tabla: añade los kilómetros, que la línea de minutos no enseña */
-.sobria .minutos { height: auto; border: 0; margin-left: 0; padding: 0; display: grid; gap: 0; }
-.sobria .minutos::before { display: none; }
-.sobria .minutos li { position: static; height: auto; max-width: none; display: grid; grid-template-columns: minmax(0, 1fr) 6rem 6rem; align-items: baseline; gap: 1rem; padding: .8rem 0; border: 0; border-top: 1px solid var(--linea); }
-.sobria .minutos li::before { display: none; }
-.sobria .minutos b { font-size: 1.6rem; white-space: normal; }
-.sobria .minutos .km { display: block; text-align: right; }
-.sobria .minutos .min { text-align: right; }
-.sobria .minutos-eje { display: none; }
-@media (prefers-color-scheme: dark) { .sobria .grupo-dentro { --texto-suave: #BDBAC2; --acento-texto: var(--fucsia-clara); } }
-/* /VERSION SOBRIA */
 
 /* ---------- movimiento reducido ---------- */
 @media (prefers-reduced-motion: reduce) {

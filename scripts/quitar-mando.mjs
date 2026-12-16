@@ -1,5 +1,6 @@
 // Casa Nayala · quita el mando de la reunión y deja la versión elegida.
-// Uso (desde la carpeta de la web):  node scripts/quitar-mando.mjs --version=horizonte   (o --version=sobria)
+// Uso (desde la carpeta de la web):  node scripts/quitar-mando.mjs
+// (La versión «Sobria» y su botón se quitaron el 2026-12-16 a petición de Álvaro: la web es siempre «Horizonte».)
 // Antes hay que dejar una sola portada: node scripts/quitar-portada.mjs a|b (si no, se niega).
 // Lo comprueba scripts/probar-quitar.mjs sobre una copia (ver README, «Quitar los mandos»).
 //
@@ -15,8 +16,8 @@ import { fileURLToPath } from 'node:url';
 
 const RAIZ = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const arg = process.argv.find(a => a.startsWith('--version='));
-const version = arg ? arg.split('=')[1] : '';
-if (!['horizonte', 'sobria'].includes(version)) { console.error('Uso: node scripts/quitar-mando.mjs --version=horizonte|sobria'); process.exit(2); }
+const version = arg ? arg.split('=')[1] : 'horizonte';
+if (version !== 'horizonte') { console.error('Uso: node scripts/quitar-mando.mjs (la versión «Sobria» ya no existe)'); process.exit(2); }
 const L = f => path.join(RAIZ, f);
 const lee = f => fs.readFileSync(L(f), 'utf8');
 const escribe = (f, s) => fs.writeFileSync(L(f), s);

@@ -4,7 +4,7 @@
   Datos de Google, Booking (vía ViaMichelin), OSM y el GPX oficial del PR-AS 31 (ref/DATOS-NAYALA.md);
   lo que falta, «por confirmar» (PENDIENTES.md). Concepto y mapa de secciones: README.md.
 -->
-<!-- Con ?revision sale el mando de la reunión (portada y versión); sin él, la web sale limpia con la portada A. solo-mando -->
+<!-- Con ?revision sale el mando de la reunión (la portada); sin él, la web sale limpia con la portada A. solo-mando -->
 <html lang="es" class="sin-js">
 <head>
 <meta charset="utf-8">
@@ -51,7 +51,6 @@
         var l = document.getElementById('css-portada'); if (l) l.href = 'css/portada-b.css';
       }
       // /MANDO DE PORTADA
-      if (q.get('version') === 'sobria') h.classList.add('sobria');
     }
     // /MANDO DE MAQUETA
   })();
@@ -530,11 +529,6 @@
     <button type="button" data-portada="b" aria-pressed="false">Las Foces</button>
   </div>
   <!-- /MANDO DE PORTADA -->
-  <p class="mando-tit">Versión</p>
-  <div class="mando-fila">
-    <button type="button" data-densidad="horizonte" aria-pressed="true">Horizonte</button>
-    <button type="button" data-densidad="sobria" aria-pressed="false">Sobria</button>
-  </div>
 </div>
 <!-- /MANDO DE MAQUETA -->
 
