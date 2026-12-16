@@ -219,6 +219,28 @@ for (const [nombre, tam] of [['1440 × 900, ratón', { ancho: 1440, alto: 900 }]
     const deEsta = MODELO.estancias.filter(e => PLANTA_P[e.planta] === n || (n === 2 && e.planta === 'fuera'));
     const visibles = st.rotulos;
     ok(deEsta.every(e => visibles.includes(e.id)) && visibles.every(id => deEsta.some(e => e.id === id)), `etapa ${n}: rótulos visibles = ${visibles.join(', ') || '(ninguno)'}`);
+    // (2026-12-16, Álvaro en el móvil: «apenas se ve la casa y cada parte») los rótulos no se pisan ni se salen;
+    // en un lienzo estrecho son números y los nombres van en la leyenda de encima, un botón por número
+    {
+      const lz = ENT.caja(C.canvas()), compacto = lz.width < 560;
+      const cajas = C.rotulos().filter(b => !b.hidden).map(b => {
+        const m = /translate\(([-\d.]+)px, ([-\d.]+)px\)/.exec(b.style.transform || ''), id = b.dataset.estancia;
+        const e = MODELO.estancias.find(x => x.id === id), [w, h] = compacto ? [28, 28] : [9 * e.rotulo.length + 40, 36];
+        return { id, x: m ? +m[1] : NaN, y: m ? +m[2] : NaN, w, h };
+      });
+      const pisan = [];
+      for (let i = 0; i < cajas.length; i++) for (let j = i + 1; j < cajas.length; j++) {
+        const a = cajas[i], b = cajas[j];
+        if (Math.abs(a.x - b.x) < (a.w + b.w) / 2 && Math.abs(a.y - b.y) < (a.h + b.h) / 2) pisan.push(`${a.id}/${b.id}`);
+      }
+      const fuera = cajas.filter(c => !(c.x - c.w / 2 >= 0 && c.x + c.w / 2 <= lz.width && c.y - c.h / 2 >= 0 && c.y + c.h / 2 <= lz.height)).map(c => c.id);
+      ok(pisan.length === 0 && fuera.length === 0, `etapa ${n}: ${cajas.length} rótulos${compacto ? ' (números)' : ''} sin pisarse y dentro del lienzo` + (pisan.length ? '; se pisan ' + pisan.join(' ') : '') + (fuera.length ? '; fuera ' + fuera.join(' ') : ''));
+      const mira = C.figura.todos().find(e => e.classList.contains('dentro-mira'));
+      const chips = mira ? mira.children.filter(c => c.classList.contains('dentro-chip')) : [];
+      if (compacto) ok(mira.classList.contains('es-leyenda') && chips.length === cajas.length && chips.every(c => cajas.some(k => k.id === c.dataset.estancia)), `etapa ${n}: leyenda con ${chips.length} nombres numerados`);
+      else ok(!chips.length, `etapa ${n}: en ancho, la línea de encima es texto (sin leyenda)`);
+      if (compacto && chips[0]) { C.abiertas.length = 0; chips[0].click(); ok(C.abiertas.length === 1, `  la leyenda abre las fotos (${chips[0].dataset.estancia})`); }
+    }
     for (const e of deEsta) {
       // el toque en el suelo de la estancia, donde va su rótulo
       const y = e.planta === 'alta' ? G.Y1 : e.planta === 'fuera' ? 0 : (e.nivel || 0);

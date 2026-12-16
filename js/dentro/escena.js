@@ -330,11 +330,11 @@ export function montar(figura, dom, D, opciones = {}) {
     const b = document.createElement('button');
     b.type = 'button';
     b.className = 'dentro-rotulo';
-    b.innerHTML = `<span class="dentro-rotulo-punto" aria-hidden="true"></span>${e.rotulo}`;
+    b.innerHTML = `<span class="dentro-rotulo-punto" aria-hidden="true"></span><span class="dentro-rotulo-n" aria-hidden="true"></span><span class="dentro-rotulo-txt">${e.rotulo}</span>`;
     b.setAttribute('aria-label', `${e.nombre}: ver sus fotos`);
     b.dataset.estancia = e.id;
     b.hidden = true;
-    const r = { e, b, ancla: new THREE.Vector3(...e.ancla), ver: false };
+    const r = { e, b, ancla: new THREE.Vector3(...e.ancla), ver: false, n: 0 };
     b.addEventListener('click', () => abrir(e, b));
     b.addEventListener('pointerenter', () => resaltar(e.id));
     b.addEventListener('pointerleave', () => resaltar(null));
@@ -344,14 +344,73 @@ export function montar(figura, dom, D, opciones = {}) {
     return r;
   });
   const v3 = new THREE.Vector3();
+  /* En un lienzo estrecho (el móvil) la casa mide unos 300 px y siete nombres no caben: cada rótulo es un número
+     sobre su estancia y los nombres van en la línea de encima (dom.mira), como botones con el mismo número. */
+  let compacto = false, firmaVisibles = '';
+  const ANCHO_COMPACTO = 560;
+  function ponerCompacto() {
+    const c = ancho < ANCHO_COMPACTO;
+    if (c === compacto) return;
+    compacto = c;
+    dom.rotulos.classList.toggle('es-compacto', c);
+    for (const r of rotulos) r.caja = null;
+    firmaVisibles = '';
+  }
   function colocarRotulos(E) {
+    const vis = [];
     for (const r of rotulos) {
       v3.copy(r.ancla).project(camara);
       const fuera = v3.z > 1 || Math.abs(v3.x) > 1.02 || Math.abs(v3.y) > 1.02;
       const ver = (E.vis[r.e.planta] ?? 0) >= 0.5 && !fuera;
       if (ver !== r.ver) { r.ver = ver; r.b.hidden = !ver; }
-      if (ver) r.b.style.transform = `translate(${((v3.x + 1) / 2 * ancho).toFixed(1)}px, ${((1 - v3.y) / 2 * alto).toFixed(1)}px) translate(-50%, -50%)`;
+      if (ver) { r.x = (v3.x + 1) / 2 * ancho; r.y = (1 - v3.y) / 2 * alto; vis.push(r); }
     }
+    const firma = vis.map(r => r.e.id).join();
+    if (firma !== firmaVisibles) { firmaVisibles = firma; vis.forEach((r, i) => { r.n = i + 1; r.b.querySelector('.dentro-rotulo-n').textContent = String(r.n); }); ponerMira(); }
+    separar(vis);
+    for (const r of vis) r.b.style.transform = `translate(${r.x.toFixed(1)}px, ${r.y.toFixed(1)}px) translate(-50%, -50%)`;
+  }
+  /** aparta los rótulos que se pisan (unas pocas pasadas, empujando por el eje que menos hay que mover) y los deja
+      dentro del lienzo; el tamaño se mide una vez por rótulo y modo */
+  function separar(vis) {
+    for (const r of vis) if (!r.caja) {
+      const w = r.b.offsetWidth, h = r.b.offsetHeight;
+      r.caja = w > 0 && h > 0 ? [w, h] : compacto ? [28, 28] : [9 * r.e.rotulo.length + 40, 36];
+    }
+    const hueco = 4;
+    for (let pasada = 0; pasada < 8; pasada++) {
+      let movido = false;
+      for (let i = 0; i < vis.length; i++) for (let j = i + 1; j < vis.length; j++) {
+        const a = vis[i], b = vis[j];
+        const sx = (a.caja[0] + b.caja[0]) / 2 + hueco - Math.abs(a.x - b.x), sy = (a.caja[1] + b.caja[1]) / 2 + hueco - Math.abs(a.y - b.y);
+        if (sx <= 0 || sy <= 0) continue;
+        movido = true;
+        if (sx < sy) { const d = (a.x <= b.x ? -1 : 1) * sx / 2; a.x += d; b.x -= d; }
+        else { const d = (a.y <= b.y ? -1 : 1) * sy / 2; a.y += d; b.y -= d; }
+      }
+      for (const r of vis) {
+        r.x = Math.min(Math.max(r.x, r.caja[0] / 2 + 2), ancho - r.caja[0] / 2 - 2);
+        r.y = Math.min(Math.max(r.y, r.caja[1] / 2 + 2), alto - r.caja[1] / 2 - 2);
+      }
+      if (!movido) break;
+    }
+  }
+  /** la línea de encima: el texto de la planta o, en el móvil, los nombres numerados como botones */
+  function ponerMira() {
+    const n = Math.round(estado.pObj);
+    const vis = rotulos.filter(r => r.ver);
+    if (!compacto || !vis.length) { dom.mira.classList.remove('es-leyenda'); dom.mira.textContent = TEXTO_NIVEL[n]; return; }
+    dom.mira.classList.add('es-leyenda');
+    dom.mira.replaceChildren(...vis.map(r => {
+      const c = document.createElement('button');
+      c.type = 'button'; c.className = 'dentro-chip'; c.dataset.estancia = r.e.id;
+      c.innerHTML = `<b aria-hidden="true">${r.n}</b>${r.e.rotulo}`;
+      c.setAttribute('aria-label', `${r.e.nombre}: ver sus fotos`);
+      c.addEventListener('click', () => abrir(r.e, c));
+      c.addEventListener('pointerenter', () => resaltar(r.e.id));
+      c.addEventListener('pointerleave', () => resaltar(null));
+      return c;
+    }));
   }
   function abrir(e, boton) {
     const N = window.NAYALA;
@@ -383,7 +442,7 @@ export function montar(figura, dom, D, opciones = {}) {
     if (n === nivelMostrado) return;
     nivelMostrado = n;
     dom.botones.forEach((b, i) => b.setAttribute('aria-pressed', String(i === n)));
-    dom.mira.textContent = TEXTO_NIVEL[n];
+    ponerMira();
   }
   function irA(n) {
     if (estado.modo === 'pista') {
@@ -407,7 +466,8 @@ export function montar(figura, dom, D, opciones = {}) {
     const base = aspecto < 0.9 && V.retrato ? V.retrato.giro : V.giro;
     const giro = (base + estado.giroExtra) * R;
     camara.aspect = aspecto;
-    const C = encuadre(cajaVista(estado.p, D), E.elev * R, giro, V.fov, aspecto, aspecto < 0.9 ? 0.92 : 0.86);
+    // en el móvil la caja llena el lienzo (sus esquinas quedan fuera de la casa: no se corta nada que se vea)
+    const C = encuadre(cajaVista(estado.p, D), E.elev * R, giro, V.fov, aspecto, ancho < ANCHO_COMPACTO ? 1 : aspecto < 0.9 ? 0.92 : 0.86);
     camara.position.set(...C.pos);
     camara.lookAt(...C.mira);
     camara.near = Math.max(0.3, C.dist - 30); camara.far = C.dist + 60;
@@ -471,6 +531,7 @@ export function montar(figura, dom, D, opciones = {}) {
     const w = Math.max(1, Math.round(r.width)), h = Math.max(1, Math.round(r.height));
     if (w === ancho && h === alto) return;
     ancho = w; alto = h;
+    ponerCompacto();
     renderer.setSize(ancho, alto, false);
     pedir();
   });
@@ -592,6 +653,7 @@ export function montar(figura, dom, D, opciones = {}) {
   {
     const r = dom.lienzo.getBoundingClientRect();
     ancho = Math.max(1, Math.round(r.width)); alto = Math.max(1, Math.round(r.height));
+    ponerCompacto();
     renderer.setSize(ancho, alto, false);
   }
   ro.observe(dom.lienzo);

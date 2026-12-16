@@ -69,6 +69,22 @@
   transition: background-color .2s var(--curva), color .2s var(--curva);
 }
 .dentro-rotulo[hidden] { display: none; }
+.dentro-rotulo-n { display: none; }
+/* lienzo estrecho (móvil): el rótulo es un número sobre la estancia; el nombre va en la leyenda de encima */
+.es-compacto .dentro-rotulo { justify-content: center; width: 1.75rem; height: 1.75rem; min-height: 0; padding: 0; border-radius: 50%; border-color: rgb(255 255 255 / .55); background: var(--fucsia); color: #fff; font: 900 1rem/1 var(--f-nombre); }
+.es-compacto .dentro-rotulo-punto, .es-compacto .dentro-rotulo-txt { display: none; }
+.es-compacto .dentro-rotulo-n { display: block; }
+.es-compacto .dentro-rotulo:hover, .es-compacto .dentro-rotulo.es-activo { background: var(--niebla); color: var(--pizarra); border-color: var(--niebla); }
+.dentro-mira.es-leyenda { display: flex; flex-wrap: wrap; gap: .35rem .4rem; max-width: none; }
+.dentro-chip {
+  display: inline-flex; align-items: center; gap: .35rem; min-height: 1.85rem; padding: .15rem .6rem .15rem .2rem;
+  border: 1px solid rgb(236 237 234 / .22); border-radius: var(--radio); background: var(--pizarra); color: var(--niebla);
+  font: 600 .8rem/1.1 var(--f-texto); cursor: pointer; white-space: nowrap;
+}
+.dentro-chip b { display: grid; place-items: center; width: 1.4rem; height: 1.4rem; border-radius: 50%; background: var(--fucsia); color: #fff; font: 900 .9rem/1 var(--f-nombre); }
+.dentro-chip:hover, .dentro-chip:focus-visible { background: var(--fucsia); border-color: var(--fucsia); color: #fff; }
+.dentro-chip:hover b, .dentro-chip:focus-visible b { background: #fff; color: var(--fucsia); }
+.dentro-chip:focus-visible { outline: 2px solid var(--fucsia-clara); outline-offset: 2px; }
 .dentro-rotulo-punto { width: .55rem; height: .55rem; border-radius: 50%; background: var(--fucsia); flex: none; }
 .dentro-rotulo:hover, .dentro-rotulo.es-activo { background: var(--fucsia); color: #fff; border-color: var(--fucsia); }
 .dentro-rotulo:hover .dentro-rotulo-punto, .dentro-rotulo.es-activo .dentro-rotulo-punto { background: #fff; }
