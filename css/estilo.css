@@ -309,7 +309,11 @@ button, select, input { font: inherit; color: inherit; }
 .ruta-perfil .rp-corta { fill: none; stroke: var(--fucsia); stroke-width: 3.5; vector-effect: non-scaling-stroke; }
 .rp-eje { position: absolute; font-size: .78rem; font-weight: 600; color: var(--texto-suave); line-height: 1; }
 .rp-alto { top: .2rem; left: .4rem; } .rp-bajo { bottom: 1.8rem; left: .4rem; }
+.rp-alto, .rp-bajo { padding: .15rem .3rem; background: color-mix(in srgb, var(--fondo) 85%, transparent); }   /* que la línea del perfil no se lea a través */
+.con-casa .rp-bajo { bottom: 3.1rem; }
 .rp-ini { bottom: 0; left: 0; } .rp-fin { bottom: 0; right: 0; }
+.ruta-perfil.con-casa { padding-bottom: 2.7rem; }
+.con-casa .rp-ini, .con-casa .rp-fin { bottom: 1.3rem; }   /* «La casa» abajo, en su fila */
 .rp-casa { bottom: 0; transform: translateX(-50%); color: var(--acento-texto); }
 .ruta-sin-datos .ruta-lienzo { aspect-ratio: auto; min-height: 12rem; display: grid; place-items: center; padding: 2rem; text-align: center; color: var(--texto-suave); }
 .ruta-mapa figcaption { margin-top: .8rem; font-size: .86rem; color: var(--texto-suave); }

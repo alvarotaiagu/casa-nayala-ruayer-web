@@ -106,6 +106,8 @@ export async function montar(sec) {
     const casaX = casaK != null && casaK >= tramo[0][0] && casaK <= tramo[tramo.length - 1][0] ? X(casaK) / 10 : null;
     const kmTotal = tramo[tramo.length - 1][0] - tramo[0][0];
     perfil.hidden = false;
+    // «La casa» va en su propia fila, debajo de «El Pino / La Paraya»: en el móvil cae encima de «La Paraya»
+    perfil.classList.toggle('con-casa', modo === 'entera' && casaX != null);
     perfil.innerHTML = `<svg viewBox="0 0 1000 300" preserveAspectRatio="none" aria-hidden="true" focusable="false">
         <path class="rp-area" d="${linea}L1000,300L0,300Z"/><path class="${modo === 'corta' ? 'rp-corta' : 'rp-linea'}" d="${linea}"/>${resalte}
       </svg>

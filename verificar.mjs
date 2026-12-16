@@ -426,6 +426,30 @@ try {
     await ctx.close();
   }
 
+  /* ---- 9 bis. el perfil de la ruta: sus rótulos no se pisan (2026-12-16, Álvaro en el móvil: «La casa» encima de
+     «La Paraya» con «La ruta entera»; comprobar-pintado no lo ve porque hace falta pulsar la variante) ---- */
+  if (existe('data/ruta.json')) for (const [w, h] of [[390, 844], [320, 640], [1280, 800]]) {
+    const { ctx, page } = await abre('', { ancho: w, alto: h, movil: w < 500 });
+    await page.locator('#ruta').scrollIntoViewIfNeeded();
+    await page.waitForFunction(() => document.getElementById('ruta').classList.contains('ruta-lista'), null, { timeout: 8000 }).catch(() => {});
+    for (const variante of ['corta', 'entera']) {
+      const b = page.locator(`button[data-variante="${variante}"]`);
+      if (await b.count()) await b.click();
+      await page.waitForTimeout(50);
+      const pisan = await page.evaluate(() => {
+        const r = [...document.querySelectorAll('#ruta .ruta-perfil .rp-eje')].filter(e => e.offsetParent).map(e => ({ t: e.textContent.trim(), b: e.getBoundingClientRect() }));
+        const mal = [];
+        for (let i = 0; i < r.length; i++) for (let j = i + 1; j < r.length; j++) {
+          const a = r[i].b, c = r[j].b;
+          if (a.left < c.right - 1 && c.left < a.right - 1 && a.top < c.bottom - 1 && c.top < a.bottom - 1) mal.push(`${r[i].t} / ${r[j].t}`);
+        }
+        return { n: r.length, mal };
+      });
+      ok(`ruta ${w}: rótulos del perfil sin pisarse («${variante === 'corta' ? 'Por las Foces' : 'La ruta entera'}»)`, pisan.n >= 4 && !pisan.mal.length, JSON.stringify(pisan));
+    }
+    await ctx.close();
+  }
+
   /* ---- 10. anchos: nada desborda ---- */
   for (const [w, h] of [[390, 844], [320, 640], [1440, 900], [1280, 800]]) {
     const { ctx, page } = await abre('', { ancho: w, alto: h, movil: w < 500 });
