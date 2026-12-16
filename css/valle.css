@@ -45,7 +45,7 @@
 .vv-rotulo { position: absolute; left: 0; top: 0; opacity: 0; transition: opacity .35s linear; will-change: transform; }
 .vv-rotulo.vv-visible { opacity: 1; }
 .vv-rotulo::before { content: ''; position: absolute; left: -.5px; bottom: 2px; width: 1px; height: 14px; background: rgb(236 237 234 / .85); }
-.vv-rotulo b, .vv-rotulo small { position: absolute; left: 0; transform: translateX(-50%); white-space: nowrap; }
+.vv-rotulo b, .vv-rotulo small { position: absolute; left: 0; transform: translateX(calc(-50% + var(--dx, 0px))); white-space: nowrap; }
 .vv-rotulo b {
   bottom: 16px; padding: .22rem .5rem .26rem; background: rgb(38 35 42 / .84); color: #ECEDEA;
   font: 600 .8rem/1.15 var(--f-texto, system-ui); letter-spacing: .01em;

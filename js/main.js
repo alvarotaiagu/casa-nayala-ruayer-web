@@ -237,7 +237,8 @@ json('data/distancias.json').then(d => {
   const aero = sitios.find(s => s.tipo === 'aeropuerto');
   const max = Math.max(...enLinea.map(s => +s.minutos));
   listaMin.style.setProperty('--max', String(Math.ceil((max + 6) / 5) * 5));
-  listaMin.innerHTML = enLinea.map(s => `<li data-tipo="${esc(s.tipo || 'pueblo')}" style="--min: ${Math.round(+s.minutos)}"><b>${esc(s.nombre)}</b><span class="min">${Math.round(+s.minutos)} min</span><span class="km">${num(+s.km, +s.km < 20 ? 1 : 0)} km</span></li>`).join('');
+  listaMin.style.setProperty('--n', String(enLinea.length));
+  listaMin.innerHTML = enLinea.map((s, i) => `<li data-tipo="${esc(s.tipo || 'pueblo')}" style="--min: ${Math.round(+s.minutos)}; --i: ${i}"><b>${esc(s.nombre)}</b><span class="min">${Math.round(+s.minutos)} min</span><span class="km">${num(+s.km, +s.km < 20 ? 1 : 0)} km</span></li>`).join('');
   if (aero) $('#minutos-nota').textContent = `${aero.nombre}: ${Math.round(+aero.minutos)} min, ${num(+aero.km, 0)} km.`;
   raiz.classList.add('distancias-medidas');
 }).catch(() => { /* se queda lo medido en DATOS (el HTML) */ });

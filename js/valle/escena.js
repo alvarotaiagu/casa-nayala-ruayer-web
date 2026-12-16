@@ -295,12 +295,15 @@ export async function crearEscena({ lienzo, rotulosEl, meta, base, version, movi
       // sin choques: el de más prioridad gana; los otros esperan
       if (ver) {
         r.w = r.w || (r.el.firstChild.offsetWidth || 90) + 8;
-        const w = r.w, h = r.clase === 'pico' && !sobriaOn ? 42 : 28, x0 = p[0] - w / 2, y0 = p[1] - h - 14;
+        // la caja no se sale por los lados ni se mete bajo el marco de la ventana; el trazo sigue en el sitio
+        const m = modo === 'ventana' ? Math.min(46, Math.max(20, W * .032)) + 4 : 8;
+        const w = r.w, h = r.clase === 'pico' && !sobriaOn ? 42 : 28;
+        const cx = Math.min(Math.max(p[0], m + w / 2), W - m - w / 2), x0 = cx - w / 2, y0 = p[1] - h - 14;
         if (usados.some(c => x0 < c[2] && x0 + w > c[0] && y0 < c[3] && y0 + h > c[1])) ver = false;
-        else usados.push([x0, y0, x0 + w, y0 + h]);
+        else { usados.push([x0, y0, x0 + w, y0 + h]); r.dx = cx - p[0]; }
       }
       r.el.classList.toggle('vv-visible', ver);
-      if (ver) r.el.style.transform = `translate3d(${p[0].toFixed(1)}px, ${p[1].toFixed(1)}px, 0)`;
+      if (ver) { r.el.style.transform = `translate3d(${p[0].toFixed(1)}px, ${p[1].toFixed(1)}px, 0)`; r.el.style.setProperty('--dx', `${(r.dx || 0).toFixed(1)}px`); }
     }
   }
 

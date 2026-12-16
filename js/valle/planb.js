@@ -110,12 +110,15 @@ export function crearPlanB({ lienzo, horizonte: Hz, dia, minuto, sobria, on = {}
       const txt = p.nombre, sub = !sobriaOn && p.ele ? fmtCota(p.ele) : '';
       const w = Math.max(x.measureText(txt).width, sub ? x.measureText(sub).width : 0) + 16, h = sub ? 36 : 22;
       const y0 = py - 18 - h;
-      if (usados.some(u => px - w / 2 < u[2] && px + w / 2 > u[0] && y0 < u[3] && y0 + h > u[1])) continue;
-      usados.push([px - w / 2, y0, px + w / 2, y0 + h]);
+      // la caja no se sale por los lados ni se mete bajo el marco de la ventana (~2,4vw + la hoja); el trazo sigue en el pico
+      const m = Math.min(46, Math.max(20, W * .032)) + 4;
+      const cx = Math.min(Math.max(px, m + w / 2), W - m - w / 2);
+      if (usados.some(u => cx - w / 2 < u[2] && cx + w / 2 > u[0] && y0 < u[3] && y0 + h > u[1])) continue;
+      usados.push([cx - w / 2, y0, cx + w / 2, y0 + h]);
       x.strokeStyle = 'rgba(236,237,234,.8)'; x.lineWidth = 1; x.beginPath(); x.moveTo(px, py - 3); x.lineTo(px, y0 + h); x.stroke();
-      x.fillStyle = 'rgba(38,35,42,.82)'; x.beginPath(); x.roundRect(px - w / 2, y0, w, h, 4); x.fill();
-      x.fillStyle = '#ECEDEA'; x.fillText(txt, px, y0 + 15);
-      if (sub) { x.fillStyle = '#C9C6CD'; x.font = '400 12px Gantari, system-ui, sans-serif'; x.fillText(sub, px, y0 + 30); x.font = '600 13px Gantari, system-ui, sans-serif'; }
+      x.fillStyle = 'rgba(38,35,42,.82)'; x.beginPath(); x.roundRect(cx - w / 2, y0, w, h, 4); x.fill();
+      x.fillStyle = '#ECEDEA'; x.fillText(txt, cx, y0 + 15);
+      if (sub) { x.fillStyle = '#C9C6CD'; x.font = '400 12px Gantari, system-ui, sans-serif'; x.fillText(sub, cx, y0 + 30); x.font = '600 13px Gantari, system-ui, sans-serif'; }
     }
     on.cambio && on.cambio({ rumbo });
   }

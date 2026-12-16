@@ -114,6 +114,7 @@ button, select, input { font: inherit; color: inherit; }
   color: var(--tinta); transition: background-color .3s, color .3s, box-shadow .3s;
 }
 [data-portada="b"] .cab:not(.solida) { color: var(--niebla); }   /* solo-portada-b */
+[data-portada="a"] .cab:not(.solida)::before { content: ""; position: absolute; inset: 0 0 -1.5rem; z-index: -1; pointer-events: none; background: linear-gradient(rgb(238 240 236 / .9), rgb(238 240 236 / .7) 60%, rgb(238 240 236 / 0)); }   /* solo-portada-a: velo de niebla bajo el logo y el menú cuando la ventana se abre y la foto (oscura arriba) llena la pantalla; sobre la pared clara no se nota */
 .cab.solida { background: color-mix(in srgb, var(--fondo) 94%, transparent); color: var(--texto); box-shadow: 0 1px 0 var(--linea); }
 .cab .marca { display: flex; align-items: center; gap: .6rem; text-decoration: none; font: 900 1.7rem/1 var(--f-nombre); letter-spacing: .02em; text-transform: uppercase; position: relative; z-index: 2; }
 .cab .marca svg { width: 1.7rem; height: 1.7rem; flex: none; }
@@ -144,6 +145,7 @@ button, select, input { font: inherit; color: inherit; }
   .cab .menu a { display: block; padding: .35rem 0; }
   .menu-solo-movil { display: list-item; }
   .menu-abierto .cab { color: var(--niebla); background: transparent; box-shadow: none; }
+  .menu-abierto .cab::before { display: none; }
   .menu-abierto { overflow: hidden; }
 }
 @media (max-width: 380px) { .cab .marca span { display: none; } }
@@ -187,7 +189,8 @@ button, select, input { font: inherit; color: inherit; }
 .grupo li a { color: var(--acento-texto); font-weight: 600; }
 .grupo-dentro { grid-area: dentro; background: var(--oscuro); color: var(--texto-claro); --texto-suave: var(--texto-claro-suave); --acento-texto: var(--fucsia-clara); }
 .grupo-dentro .ico { color: var(--fucsia-clara); }
-.grupo-dentro ul { gap: 1.7rem; }
+.grupo-dentro { display: flex; flex-direction: column; }
+.grupo-dentro ul { gap: 1.7rem; flex: 1; align-content: space-evenly; }   /* ocupa las dos filas: reparte las cuatro cosas en vez de dejar el hueco abajo */
 .grupo-fuera { grid-area: fuera; background: var(--fondo-2); }
 .grupo-ir { grid-area: ir; background: var(--fondo-2); }
 .grupo-fuera .ico, .grupo-ir .ico { color: var(--acento-texto); }
@@ -334,13 +337,14 @@ button, select, input { font: inherit; color: inherit; }
 .perro-foto-2 { grid-area: foto2; max-width: 375px; margin-top: 0; }
 @media (max-width: 960px) {
   .perro-rejilla { grid-template-columns: 1fr 1fr; grid-template-areas: "tit tit" "frase frase" "datos datos" "foto foto2"; }
-  .perro-foto { margin-top: 2rem; }
+  .perro-foto { margin-top: 0; }   /* en dos columnas, las dos fotos a la misma altura */
 }
 @media (max-width: 520px) { .perro-datos { grid-template-columns: 1fr; } }
 
 /* ---------- 7 · alrededor: los sitios sobre una línea de minutos ---------- */
 .minutos {
-  --max: 75; position: relative; margin: clamp(3rem, 6vw, 4.5rem) 0 1rem; height: 15rem;
+  --max: 75; --n: 6; --escalon: 3.3rem; position: relative; margin: clamp(3rem, 6vw, 4.5rem) 0 1rem;
+  height: calc(var(--n) * var(--escalon) + 1rem);
   border-bottom: 2px solid var(--texto);
 }
 .minutos::before { /* el horizonte, dibujado sobre la línea de minutos */
@@ -350,11 +354,14 @@ button, select, input { font: inherit; color: inherit; }
 .minutos li {
   position: absolute; bottom: 0; left: calc(var(--min) / var(--max) * 100%);
   display: flex; flex-direction: column; gap: .2rem; padding: 0 0 .9rem .7rem;
-  border-left: 1.5px solid var(--texto); height: var(--h, 6rem); justify-content: flex-start;
+  border-left: 1.5px solid var(--texto); justify-content: flex-start;
+  /* en escalera: el más cercano arriba y cada siguiente un escalón más abajo, así la línea de uno
+     nunca cruza el rótulo de otro y los rótulos no se pisan aunque los minutos estén juntos */
+  height: calc((var(--n) - var(--i, 0)) * var(--escalon) + .5rem);
 }
-.minutos li:nth-child(even) { --h: 10.5rem; }
 .minutos li[data-tipo="esqui"] { border-left-color: var(--fucsia); }
-.minutos b { font: 900 1.55rem/.95 var(--f-nombre); text-transform: uppercase; white-space: nowrap; }
+.minutos b { font: 900 1.55rem/.95 var(--f-nombre); text-transform: uppercase; }
+.minutos li { max-width: calc(100% - var(--min) / var(--max) * 100%); }   /* que un nombre largo cerca del final se parta en vez de salirse */
 .minutos .min { font-size: .9rem; font-weight: 600; color: var(--acento-texto); }
 .minutos .km { display: none; font-size: .88rem; color: var(--texto-suave); }
 .minutos-eje { display: flex; justify-content: space-between; font-size: .8rem; color: var(--texto-suave); }
@@ -364,7 +371,7 @@ button, select, input { font: inherit; color: inherit; }
 @media (max-width: 760px) {
   .minutos { height: auto; border-bottom: 0; border-left: 2px solid var(--texto); margin-left: .4rem; padding: .4rem 0; display: grid; gap: 1.2rem; }
   .minutos::before { display: none; }
-  .minutos li { position: relative; left: auto; height: auto; border-left: 0; padding: 0 0 0 1.1rem; }
+  .minutos li { position: relative; left: auto; height: auto; max-width: none; border-left: 0; padding: 0 0 0 1.1rem; }
   .minutos li::before { content: ""; position: absolute; left: -.46rem; top: .3rem; width: .7rem; height: .7rem; border-radius: 50%; background: var(--texto); }
   .minutos li[data-tipo="esqui"]::before { background: var(--fucsia); }
   .minutos-eje { display: none; }
@@ -533,7 +540,7 @@ input[type="checkbox"] { width: 1.5rem; height: 1.5rem; flex: none; accent-color
 .tabla { width: 100%; border-collapse: collapse; margin: 1rem 0; font-size: .95rem; }
 .tabla th, .tabla td { text-align: left; vertical-align: top; padding: .7rem .8rem .7rem 0; border-bottom: 1px solid var(--linea); }
 .tabla th { font-weight: 600; width: 38%; }
-.tabla code { word-break: break-all; }
+.tabla code { word-break: normal; overflow-wrap: normal; }   /* se parte por los guiones (nayala-cookies-vistas), no letra a letra */
 .tabla th[scope="col"] { width: auto; color: var(--texto-suave); font-size: .86rem; }
 @media (max-width: 560px) { .tabla th[scope="row"], .tabla th[scope="row"] + td { display: block; width: auto; } .tabla th[scope="row"] { border: 0; padding-bottom: 0; } }
 .pagina-pie { padding: 1.6rem clamp(1.2rem, 4vw, 3rem) 2.2rem; background: var(--pizarra); color: var(--texto-claro-suave); font-size: .9rem; }
@@ -559,7 +566,7 @@ input[type="checkbox"] { width: 1.5rem; height: 1.5rem; flex: none; accent-color
 /* Alrededor, en tabla: añade los kilómetros, que la línea de minutos no enseña */
 .sobria .minutos { height: auto; border: 0; margin-left: 0; padding: 0; display: grid; gap: 0; }
 .sobria .minutos::before { display: none; }
-.sobria .minutos li { position: static; height: auto; display: grid; grid-template-columns: minmax(0, 1fr) 6rem 6rem; align-items: baseline; gap: 1rem; padding: .8rem 0; border: 0; border-top: 1px solid var(--linea); }
+.sobria .minutos li { position: static; height: auto; max-width: none; display: grid; grid-template-columns: minmax(0, 1fr) 6rem 6rem; align-items: baseline; gap: 1rem; padding: .8rem 0; border: 0; border-top: 1px solid var(--linea); }
 .sobria .minutos li::before { display: none; }
 .sobria .minutos b { font-size: 1.6rem; white-space: normal; }
 .sobria .minutos .km { display: block; text-align: right; }

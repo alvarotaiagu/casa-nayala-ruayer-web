@@ -34,7 +34,7 @@ export async function resolve(esp, ctx, sig) {
 // ---- un DOM mínimo
 class Lista { constructor() { this.s = new Set(); } add(...c) { c.forEach(x => this.s.add(x)); } remove(...c) { c.forEach(x => this.s.delete(x)); } contains(c) { return this.s.has(c); } toggle(c, f) { const v = f ?? !this.s.has(c); v ? this.s.add(c) : this.s.delete(c); return v; } }
 class El {
-  constructor(tag) { this.tagName = tag.toUpperCase(); this.children = []; this.classList = new Lista(); this.style = {}; this.dataset = {}; this.attrs = {}; this.oy = {}; this.parent = null; this.clientWidth = 1200; this.clientHeight = 675; this.offsetWidth = tag === 'b' ? 84 : 0; this._t = ''; this.width = 300; this.height = 150; }
+  constructor(tag) { this.tagName = tag.toUpperCase(); this.children = []; this.classList = new Lista(); this.style = { setProperty(k, v) { this[k] = v; }, removeProperty(k) { delete this[k]; } }; this.dataset = {}; this.attrs = {}; this.oy = {}; this.parent = null; this.clientWidth = 1200; this.clientHeight = 675; this.offsetWidth = tag === 'b' ? 84 : 0; this._t = ''; this.width = 300; this.height = 150; }
   set className(c) { this.classList = new Lista(); c.split(/\s+/).filter(Boolean).forEach(x => this.classList.add(x)); } get className() { return [...this.classList.s].join(' '); }
   setAttribute(k, v) { this.attrs[k] = String(v); } getAttribute(k) { return this.attrs[k]; }
   append(...n) { n.forEach(x => { x.parent = this; this.children.push(x); }); } prepend(...n) { n.forEach(x => { x.parent = this; this.children.unshift(x); }); }
